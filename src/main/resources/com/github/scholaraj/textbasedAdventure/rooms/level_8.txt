@@ -1,0 +1,12 @@
+Mirror_Room
+With light now filling the room at the top of the staircase, you can make out 
+three mirrors straight ahead on the east wall, divided by two columns. Two
+columns also surround the entrance. On closer inspection, each column has 
+a pedestal attached, which holds a sculpture. The four sculptures you see
+are each themed after one of the four elements: earth, fire, wind, and water.
+The earth sculpture is emerald green, while the fire sculpture is crimson, the
+wind sculpture cyan, and the water sculpture a deep blue. Included at the base
+of each pedestal is a gem-shaped slot. 
+Adjacent_Rooms: E- 2nd_Floor
+Environment: Left_Mirror, Right_Mirror, Center_Mirror, Earth_Sculpt, Fire_Sculpt, Wind_Sculpt, Water_Sculpt
+Inventory: None  
