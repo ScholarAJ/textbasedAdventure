@@ -1,3 +1,8 @@
+Dagger
+A jeweled dagger you found on your person. 
+Freshly sharpened.
+End
+
 Lckd_Diary
 A leather-bound diary with a keyed padlock attached
 to its strap.
