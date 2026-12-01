@@ -1,0 +1,24 @@
+Tree
+A wide, towering oak atop a small hill. You can see its roots 
+penetrating the earth beneath you. There's also a small, oddly
+shaped stone near its base.
+Type: BG_Entity
+End
+
+Troll
+A large, sleeping hulk with pointed ears and a large club at its side.
+You get the feeling you don't wish to wake this savage creature.
+Type: Enemy
+End
+
+Stone
+As you inspect the oddly-shaped stone closer, you notice that its bottom
+is entirely flat. Flipping it over, you find a small golden key inside. 
+Type: BG_Entity 
+End
+
+Chest
+There is a corner of a wooden box visible. You would have to dig it
+out from the sand to inspect it closer. 
+Type: BG_Entity
+End

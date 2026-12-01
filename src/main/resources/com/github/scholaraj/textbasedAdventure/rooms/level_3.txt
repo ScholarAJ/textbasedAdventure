@@ -1,5 +1,5 @@
 Lake
-You step down onto a sandy shore, your shoes making light prints behind you.
+You step down onto a sandy shore, your shoes leaving light prints.
 Strangely, another trail of shoeprints indicates that another has been
 here before you. Next to you lies a large shovel, and in front of you appears to
 be the corner of a wooden chest, just peeking out of the sand. You can see a large,
@@ -8,3 +8,4 @@ remarkable.
 Adjacent_Rooms: S- Courtyard
 Environment: Chest, Fish, Prints 
 Inventory: Key_2, Trident, Diamond_Tear
+End

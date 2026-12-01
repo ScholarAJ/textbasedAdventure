@@ -10,4 +10,5 @@ had recently read it. Atop the bookshelf are a collection of vials, one of which
 with a strange green liquid.
 Adjacent_Rooms: S- 1st_Floor
 Environment: Bookshelf, Gold_Book, Blank_Frame
-Inventory: Octa_Key, Grn_Vial, Torch   
+Inventory: Octa_Key, Grn_Vial, Torch
+End   

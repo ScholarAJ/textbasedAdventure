@@ -9,4 +9,5 @@ wind sculpture cyan, and the water sculpture a deep blue. Included at the base
 of each pedestal is a gem-shaped slot. 
 Adjacent_Rooms: E- 2nd_Floor
 Environment: Left_Mirror, Right_Mirror, Center_Mirror, Earth_Sculpt, Fire_Sculpt, Wind_Sculpt, Water_Sculpt
-Inventory: None  
+Inventory: None
+End  

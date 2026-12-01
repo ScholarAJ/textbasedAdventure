@@ -1,4 +1,4 @@
-package com.github.scholaraj.textbasedAdventure.core.logic;
+package com.github.scholaraj.textbasedAdventure.core.logic.data;
 
 // Four-way linked list class representing map layout
 public class GameMap {

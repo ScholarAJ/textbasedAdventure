@@ -6,3 +6,4 @@ entirely possible that it is too dark to see them.
 Adjacent_Rooms: N- 1st_Floor
 Environment: Statue, Rug, Wall_Mount
 Inventory: Flame_Ruby, Shield
+End

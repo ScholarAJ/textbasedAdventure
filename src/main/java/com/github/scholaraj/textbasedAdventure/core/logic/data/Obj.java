@@ -1,4 +1,4 @@
-package com.github.scholaraj.textbasedAdventure.core.logic;
+package com.github.scholaraj.textbasedAdventure.core.logic.data;
 
 // Class representing entity in game (enemy or background object)
 public class Obj {

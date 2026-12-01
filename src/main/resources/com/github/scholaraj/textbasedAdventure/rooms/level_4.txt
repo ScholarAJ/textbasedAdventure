@@ -9,4 +9,5 @@ to a dark cellar. To the north is a set of three more doors, but only a spruce d
 appears useable. The others are boarded up and nailed down. To the east is the door you came through.
 Adjacent_Rooms: N- Art_Gallery, S- Cellar, E- Courtyard, W- 2nd_Floor
 Environment: Star_Door, Staircase, Spiral_Staircase, Spruce_Door
-Inventory: None  
+Inventory: None
+End  

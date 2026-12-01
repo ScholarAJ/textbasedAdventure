@@ -10,3 +10,4 @@ a courtyard.
 Adjacent_Rooms: N- Courtyard 
 Environment: Tree, Troll, Stone  
 Inventory: Lckd_Diary, Key_1
+End

@@ -9,3 +9,4 @@ the words of an incantation, the figure's hands glowing like hot coals over an o
 Adjacent_Rooms: W- Mirror_Room, E- 1st_Floor
 Environment: Steps, Figure, Hallway
 Inventory: Scroll 
+End

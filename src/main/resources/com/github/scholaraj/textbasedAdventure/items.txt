@@ -1,0 +1,14 @@
+Lckd_Diary
+A leather-bound diary with a keyed padlock attached
+to its strap.
+End
+
+Spellbook
+A mysterious book you found in the forest, revealed
+to contain a wizard's spells and incantations.
+End
+
+Key_1
+A key you found underneath a fake stone in the forest.
+End
+

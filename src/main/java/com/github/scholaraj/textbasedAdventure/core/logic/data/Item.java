@@ -1,4 +1,4 @@
-package com.github.scholaraj.textbasedAdventure.core.logic;
+package com.github.scholaraj.textbasedAdventure.core.logic.data;
 
 // Class representing item object
 public class Item {
