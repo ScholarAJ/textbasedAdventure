@@ -8,5 +8,5 @@ you witnessed was a red hooded figure on the second-to-last step. You could vagu
 the words of an incantation, the figure's hands glowing like hot coals over an open flame.
 Adjacent_Rooms: W- Mirror_Room, E- 1st_Floor
 Environment: Steps, Figure, Hallway
-Inventory: Scroll 
+Inventory: None
 End

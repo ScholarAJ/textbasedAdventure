@@ -12,3 +12,32 @@ Key_1
 A key you found underneath a fake stone in the forest.
 End
 
+Key_2
+A second key you found inside the rainbow fish's mouth.
+End
+
+Trident
+A cyan trident with an elaborate design. It flows like
+the waves of the ocean.
+End
+
+Diamond_Tear
+A strange jewel fashioned in the shape of a tear.
+End
+
+Octa_Key
+An octagonal key you found inside a blank canvas.
+End
+
+Grn_Vial
+A green potion that sizzles when you shake it.
+End
+
+Torch
+A torch that's currently burning. You might need 
+this to see in dark places.
+End
+
+Flame_Ruby
+A flame-shaped ruby that's warm to the touch. 
+End  
