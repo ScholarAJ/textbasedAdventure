@@ -14,3 +14,6 @@ TBD
 
 [Crafting Interpreters Ch. 4 - Scanning](https://craftinginterpreters.com/scanning.html#design-note)
 [Enum Types](https://docs.oracle.com/javase/tutorial/java/javaOO/enum.html)
+[Java Read Files](https://www.w3schools.com/java/java_files_read.asp)
+[Java BufferedReader](https://www.w3schools.com/java/java_bufferedreader.asp)
+[Java Short Hand If...Else (Ternary Operator)](https://www.w3schools.com/java/java_conditions_shorthand.asp)
