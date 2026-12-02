@@ -11,7 +11,7 @@ import com.github.scholaraj.textbasedAdventure.core.cmd.Token;
 
 import java.util.ArrayList;
 
-public class testParser {
+public class TestParser {
     
     /* Test class for inputParser */
 

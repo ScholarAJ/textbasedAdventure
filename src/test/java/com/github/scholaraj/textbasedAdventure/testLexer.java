@@ -10,7 +10,7 @@ import com.github.scholaraj.textbasedAdventure.core.cmd.Token;
 
 import java.util.ArrayList;
 
-public class testLexer {
+public class TestLexer {
 
     /* Test class for InputLexer */
     
