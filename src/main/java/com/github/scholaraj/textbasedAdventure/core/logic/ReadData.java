@@ -6,6 +6,9 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
+/* NOTE: When pulling data from a file, be extra cautious of trailing whitespace! 
+Unnecessary whitespace can lead to unexpected output! */
+
 // Class for reading files
 public class ReadData {
 
@@ -17,7 +20,8 @@ public class ReadData {
     public static Item readItem(String itemName) {
 
         // Try with resources block
-        try (BufferedReader itemReader = new BufferedReader(new FileReader("items.txt"))) {
+        // Note: Need to edit later to use getResourceAsStream()
+        try (BufferedReader itemReader = new BufferedReader(new FileReader("src/main/resources/com/github/scholaraj/textbasedAdventure/items.txt"))) {
 
             // Item variable declaration
             Item item;
@@ -40,8 +44,11 @@ public class ReadData {
                     // While not at end of item's data, keep iterating until all data is retrieved
                     while (!currLine.equals("End")) {
 
+                        // If item's description is not currently empty, add space for next line
+                        if (!itemDesc.isEmpty()) itemDesc += " ";
+
                         // Concatenate itemDesc with currLine
-                        itemDesc += currLine + " ";
+                        itemDesc += currLine;
 
                         // Retrieves next line from itemReader
                         currLine = itemReader.readLine();
@@ -55,6 +62,9 @@ public class ReadData {
 
             }
 
+            // Trims leading and trailing whitespace
+            itemDesc = itemDesc.trim();
+
             /* Ternary operator: if item description is not empty, create new Item object, 
             otherwise assign null to item variable */
             item = (!itemDesc.isEmpty()) ? new Item(itemName, itemDesc) : null;
@@ -66,6 +76,8 @@ public class ReadData {
         // Catch block
         catch (IOException error) {
 
+            error.printStackTrace();
+
             return null;
 
         }
@@ -76,7 +88,8 @@ public class ReadData {
     public static Obj readObj(String objName) {
 
         // Try with resources block
-        try (BufferedReader objReader = new BufferedReader(new FileReader("obj.txt"))) {
+        // Note: Need to edit later to use getResourceAsStream()
+        try (BufferedReader objReader = new BufferedReader(new FileReader("src/main/resources/com/github/scholaraj/textbasedAdventure/obj.txt"))) {
 
             // Entity variable declaration
             Obj obj;
@@ -96,10 +109,10 @@ public class ReadData {
                 if (objName.equals(currLine)) {
 
                     // Retrieves next line from objReader
-                    currLine = objReader.readLine();
+                    currLine = objReader.readLine().trim();
 
                     // While not at end of entity's data, keep iterating until all data is retrieved
-                    while (currLine.equals("End")) {
+                    while (!currLine.equals("End")) {
 
                         // If currLine is type, remove "Type: " String and assign data to objType 
                         if (currLine.contains("Type: ")) {
@@ -109,11 +122,15 @@ public class ReadData {
 
                         // Otherwise, concatenate objDesc with currLine
                         else {
-                            objDesc += currLine + " ";
+
+                            // If entity's description is not currently empty, add space for next line
+                            if (!objDesc.isEmpty()) objDesc += " ";
+
+                            objDesc += currLine;
                         }
 
                         // Retrieves next line from objReader
-                        objReader.readLine();
+                        currLine = objReader.readLine();
 
                     }
 
@@ -123,6 +140,9 @@ public class ReadData {
                 currLine = objReader.readLine();
 
             }
+
+            // Trims leading and trailing whitespace
+            objDesc = objDesc.trim();
 
             /* Ternary operator: if entity description and type are not empty, create 
             new Obj object, otherwise assign null to obj variable */
@@ -134,6 +154,8 @@ public class ReadData {
 
         // Catch block
         catch (IOException error) {
+
+            error.printStackTrace();
 
             return null;
 

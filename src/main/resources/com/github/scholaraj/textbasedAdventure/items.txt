@@ -1,5 +1,5 @@
 Dagger
-A jeweled dagger you found on your person. 
+A jeweled dagger you found on your person.
 Freshly sharpened.
 End
 
@@ -39,10 +39,10 @@ A green potion that sizzles when you shake it.
 End
 
 Torch
-A torch that's currently burning. You might need 
+A torch that's currently burning. You might need
 this to see in dark places.
 End
 
 Flame_Ruby
 A flame-shaped ruby that's warm to the touch. 
-End  
+End

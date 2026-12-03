@@ -1,5 +1,5 @@
 Tree
-A wide, towering oak atop a small hill. You can see its roots 
+A wide, towering oak atop a small hill. You can see its roots
 penetrating the earth beneath you. There's also a small, oddly
 shaped stone near its base.
 Type: BG_Entity
@@ -13,13 +13,13 @@ End
 
 Stone
 As you inspect the oddly-shaped stone closer, you notice that its bottom
-is entirely flat. Flipping it over, you find a small golden key inside. 
-Type: BG_Entity 
+is entirely flat. Flipping it over, you find a small golden key inside.
+Type: BG_Entity
 End
 
 Chest
 There is a corner of a wooden box visible. You would have to dig it
-out from the sand to inspect it closer. 
+out from the sand to inspect it closer.
 Type: BG_Entity
 End
 
@@ -38,7 +38,7 @@ End
 
 Star_Doors
 A large, double doorway emblazoned with a golden star in the center.
-You can make out an octagonal keyhole on each door. 
+You can make out an octagonal keyhole on each door.
 Type: BG_Entity
 End
 
@@ -54,59 +54,59 @@ Type: BG_Entity
 End
 
 Spruce_Door
-A small, plain spruce door that appears unlocked. 
+A small, plain spruce door that appears unlocked.
 Type: BG_Entity
 End
 
 Bookshelf
 The bookshelf sits in the corner of the gallery, packed with books.
-You can see a golden book sticking out from the others. One of the 
-vials atop the shelf is filled with a green potion. 
+You can see a golden book sticking out from the others. One of the
+vials atop the shelf is filled with a green potion.
 Type: BG_Entity
 End
 
 Gold_Book
-As you pull the golden book from the shelf to inspect it, you find 
+As you pull the golden book from the shelf to inspect it, you find
 that there is a piece of parchment inserted in the cover.
 Type: BG_Entity
 End
 
 Blank_Frame
-You can see a white canvas behind the frame with a small lump in it. 
+You can see a white canvas behind the frame with a small lump in it.
 You could probably cut into it with something sharp.
 Type: BG_Entity
-End 
+End
 
 Statue
 Now that you can see clearly, you recognize the image of a kneeling
-gargoyle wielding a spear. The statue seems to have a tear-shaped 
-slot at its base. 
+gargoyle wielding a spear. The statue seems to have a tear-shaped
+slot at its base.
 Type: BG_Entity
 End
 
 Rug
-You can see a green striped rug, but oddly, it is nailed down to 
-the floor. 
+You can see a green striped rug, but oddly, it is nailed down to
+the floor.
 Type: BG_Entity
-End 
+End
 
 Wall_Mount
 A mount supported by the room's southern wall. You can see a shield
-attached. 
+attached.
 Type: BG_Entity
-End 
+End
 
 Steps
-The steps of the staircase are tiled. They almost seem to stretch 
+The steps of the staircase are tiled. They almost seem to stretch
 into infinity.
 Type: BG_Entity
 End
 
 Figure
-You've finally found the mysterious wizard you've been looking for, 
+You've finally found the mysterious wizard you've been looking for,
 but he appears uninterested in conversation.
 Type: Enemy
-End  
+End
 
 Hallway
 The hallway at the top of the stairs is obscured by the darkness.
@@ -116,38 +116,38 @@ End
 Left_Mirror
 This mirror is to the left on the east wall.
 Type: BG_Entity
-End 
+End
 
 Center_Mirror
 This mirror is in the center of the east wall.
 Type: BG_Entity
-End 
+End
 
 Right_Mirror
 This mirror is to the right on the east wall.
 Type: BG_Entity
-End 
+End
 
 Earth_Sculpt
-An emerald-green sculpture of a rock formation. There is 
+An emerald-green sculpture of a rock formation. There is
 a gem-shaped slot at the base of its pedestal.
 Type: BG_Entity
-End 
+End
 
 Fire_Sculpt
-A crimson sculpture of a roaring flame. There is a 
+A crimson sculpture of a roaring flame. There is a
 gem-shaped slot at the base of its pedestal.
 Type: BG_Entity
-End 
+End
 
 Wind_Sculpt
 A cyan sculpture of a cloud. There is a gem-shaped
 slot at the base of its pedestal.
 Type: BG_Entity
-End 
+End
 
 Water_Sculpt
-A deep blue sculpture of a crashing wave. There is A
+A deep blue sculpture of a crashing wave. There is a
 slot at the base of its pedestal.
 Type: BG_Entity
-End 
+End
