@@ -6,6 +6,8 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
+import java.util.ArrayList;
+
 /* NOTE: When pulling data from a file, be extra cautious of trailing whitespace! 
 Unnecessary whitespace can lead to unexpected output! */
 
@@ -68,6 +70,9 @@ public class ReadData {
             /* Ternary operator: if item description is not empty, create new Item object, 
             otherwise assign null to item variable */
             item = (!itemDesc.isEmpty()) ? new Item(itemName, itemDesc) : null;
+
+            // Closes BufferedReader
+            itemReader.close();
 
             return item;
 
@@ -147,6 +152,9 @@ public class ReadData {
             /* Ternary operator: if entity description and type are not empty, create 
             new Obj object, otherwise assign null to obj variable */
             obj = (!objDesc.isEmpty() && !objType.isEmpty()) ? new Obj(objName, objDesc, objType) : null;
+
+            // Closes BufferedReader
+            objReader.close();
 
             return obj;
 

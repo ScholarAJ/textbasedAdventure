@@ -16,10 +16,10 @@ public class Room {
     private ArrayList<Item> roomInv;
 
     // Variables for adjacent rooms 
-    private Room northAdj;
-    private Room southAdj;
-    private Room eastAdj;
-    private Room westAdj;
+    private String northAdj;
+    private String southAdj;
+    private String eastAdj;
+    private String westAdj;
 
     public Room(String name, String desc, ArrayList<Obj> environment, ArrayList<Item> inventory) {
 
@@ -116,42 +116,42 @@ public class Room {
     }
 
     // Getter for northAdj
-    public Room getNorth() {
+    public String getNorth() {
         return northAdj;
     }
 
     // Setter for northAdj
-    public void setNorth(Room northRoom) {
+    public void setNorth(String northRoom) {
         northAdj = northRoom;
     }
 
     // Getter for southAdj
-    public Room getSouth() {
+    public String getSouth() {
         return southAdj;
     }
 
     // Setter for southAdj
-    public void setSouth(Room southRoom) {
+    public void setSouth(String southRoom) {
         southAdj = southRoom;
     }
 
     // Getter for eastAdj
-    public Room getEast() {
+    public String getEast() {
         return eastAdj;
     }
 
     // Setter for eastAdj
-    public void setEast(Room eastRoom) {
+    public void setEast(String eastRoom) {
         eastAdj = eastRoom;
     }
 
     // Getter for westAdj
-    public Room getWest() {
+    public String getWest() {
         return westAdj;
     }
 
     // Setter for westAdj
-    public void setWest(Room westRoom) {
+    public void setWest(String westRoom) {
         westAdj = westRoom;
     }
 
