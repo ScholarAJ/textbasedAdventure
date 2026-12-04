@@ -3,10 +3,8 @@ package com.github.scholaraj.textbasedAdventure;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertIterableEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import com.github.scholaraj.textbasedAdventure.core.logic.ReadData;
 import com.github.scholaraj.textbasedAdventure.core.logic.data.*;
@@ -19,9 +17,9 @@ public class TestReadData {
     
     // Method to test reading item data
     @Test 
-    void testReadItem() {
+    void testReadItems() {
 
-        assertAll("Valid item input", 
+        assertAll("Item data retrieval", 
 
             () -> {
 
@@ -29,21 +27,7 @@ public class TestReadData {
 
                 assertNotNull(testList);
 
-                for (int i = 0; i < testList.size(); i++) {
-
-                    System.out.println(testList.get(i) + "\n");
-
-                }
-
-            }
-
-        );
-
-        assertAll("Invalid item input", 
-
-            () -> {
-
-            
+                assertFalse(testList.isEmpty());
 
             }
 
@@ -59,20 +43,14 @@ public class TestReadData {
         
             () -> {
 
-                
-                
+                ArrayList<Obj> testList = ReadData.readObjs();
+
+                assertNotNull(testList);
+
+                assertFalse(testList.isEmpty());
+
             }
             
-        );
-
-        assertAll("Invalid entity input", 
-
-            () -> {
-
-    
-
-            }
-
         );
 
     }

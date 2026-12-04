@@ -22,10 +22,10 @@ public class ReadData {
     public static ArrayList<Item> readItems() {
 
         // Try with resources block
-        // Note: Need to edit later to use getResourceAsStream()
+        // Note: Need to edit later to use getResource() or getResourceAsStream()
         try (BufferedReader itemReader = new BufferedReader(new FileReader("src/main/resources/com/github/scholaraj/textbasedAdventure/items.txt"))) {
 
-            // Initialize Item ArrayList
+            // Initializes Item ArrayList
             ArrayList<Item> itemList = new ArrayList<Item>();
 
             // Initializes itemDesc with empty String
@@ -101,17 +101,21 @@ public class ReadData {
     }
 
     // Method to read entity data
-    public static Obj readObj(String objName) {
+    public static ArrayList<Obj> readObjs() {
 
         // Try with resources block
-        // Note: Need to edit later to use getResourceAsStream()
+        // Note: Need to edit later to use getResource() or getResourceAsStream()
         try (BufferedReader objReader = new BufferedReader(new FileReader("src/main/resources/com/github/scholaraj/textbasedAdventure/obj.txt"))) {
 
-            // Entity variable declaration
-            Obj obj;
+            // Initializes Obj ArrayList
+            ArrayList<Obj> objList = new ArrayList<Obj>();
+
+            // Initializes objName with empty String
+            String objName = ""; 
 
             // Initializes objDesc with empty String
             String objDesc = "";
+
             // Initializes objType with empty String
             String objType = "";
 
@@ -121,11 +125,13 @@ public class ReadData {
             // While loop to iterate through file
             while (currLine != null) {
 
-                // If entity name is found in file, retrieve data
-                if (objName.equals(currLine)) {
+                if (!currLine.equals("")) {
+
+                    // Assigns name stored in currLine to objName
+                    objName = currLine;
 
                     // Retrieves next line from objReader
-                    currLine = objReader.readLine().trim();
+                    currLine = objReader.readLine();
 
                     // While not at end of entity's data, keep iterating until all data is retrieved
                     while (!currLine.equals("End")) {
@@ -150,6 +156,20 @@ public class ReadData {
 
                     }
 
+                    // Trim whitespace for objName, objDesc, and objType
+                    objName = objName.trim();
+                    objDesc = objDesc.trim();
+                    objType = objType.trim();
+
+                    // Create new Obj object with objName, objDesc, and objType Strings
+                    Obj obj = new Obj(objName, objDesc, objType);
+
+                    // Add new entity to ArrayList
+                    objList.add(obj);
+
+                    // Clear objDesc for next loop
+                    objDesc = "";
+
                 }
 
                 // Retrieves next line from objReader
@@ -157,17 +177,10 @@ public class ReadData {
 
             }
 
-            // Trims leading and trailing whitespace
-            objDesc = objDesc.trim();
-
-            /* Ternary operator: if entity description and type are not empty, create 
-            new Obj object, otherwise assign null to obj variable */
-            obj = (!objDesc.isEmpty() && !objType.isEmpty()) ? new Obj(objName, objDesc, objType) : null;
-
             // Closes BufferedReader
             objReader.close();
 
-            return obj;
+            return objList;
 
         }
 
