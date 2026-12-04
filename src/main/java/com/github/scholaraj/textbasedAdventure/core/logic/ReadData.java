@@ -19,26 +19,31 @@ public class ReadData {
     }*/
 
     // Method to read item data
-    public static Item readItem(String itemName) {
+    public static ArrayList<Item> readItems() {
 
         // Try with resources block
         // Note: Need to edit later to use getResourceAsStream()
         try (BufferedReader itemReader = new BufferedReader(new FileReader("src/main/resources/com/github/scholaraj/textbasedAdventure/items.txt"))) {
 
-            // Item variable declaration
-            Item item;
+            // Initialize Item ArrayList
+            ArrayList<Item> itemList = new ArrayList<Item>();
 
             // Initializes itemDesc with empty String
             String itemDesc = "";
+
+            // Initializes itemName with empty STring
+            String itemName = "";
 
             // Retrieves first line from itemReader
             String currLine = itemReader.readLine();
 
             // While loop to iterate through file
             while (currLine != null) {
+                
+                if (!currLine.equals("")) {
 
-                // If item name is found in file, retrieve data
-                if (itemName.equals(currLine)) {
+                    // Assign name stored in currLine to itemName
+                    itemName = currLine;
 
                     // Retrieves next line from itemReader
                     currLine = itemReader.readLine();
@@ -57,6 +62,19 @@ public class ReadData {
 
                     }
 
+                    // Trim whitespace for both itemName and itemDesc
+                    itemName = itemName.trim();
+                    itemDesc = itemDesc.trim();
+
+                    // Create a new Item object with itemName and itemDesc Strings
+                    Item item = new Item(itemName, itemDesc);
+
+                    // Add new item to ArrayList
+                    itemList.add(item);
+
+                    // Clear itemDesc for next loop
+                    itemDesc = "";
+
                 }
 
                 // Retrieves next line from itemReader
@@ -64,17 +82,10 @@ public class ReadData {
 
             }
 
-            // Trims leading and trailing whitespace
-            itemDesc = itemDesc.trim();
-
-            /* Ternary operator: if item description is not empty, create new Item object, 
-            otherwise assign null to item variable */
-            item = (!itemDesc.isEmpty()) ? new Item(itemName, itemDesc) : null;
-
             // Closes BufferedReader
             itemReader.close();
 
-            return item;
+            return itemList;
 
         }
 

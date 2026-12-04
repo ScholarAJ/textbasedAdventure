@@ -25,5 +25,9 @@ public class Item {
         return itemDesc;
     }
 
+    @Override 
+    public String toString() {
+        return itemName + " - " + itemDesc;
+    }
 
 }
