@@ -148,6 +148,6 @@ End
 
 Water_Sculpt
 A deep blue sculpture of a crashing wave. There is a
-slot at the base of its pedestal.
+gem-shaped slot at the base of its pedestal.
 Type: BG_Entity
 End

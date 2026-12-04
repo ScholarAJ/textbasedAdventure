@@ -116,7 +116,7 @@ public class ReadData {
 
                         // If currLine is type, remove "Type: " String and assign data to objType 
                         if (currLine.contains("Type: ")) {
-                            currLine.replace("Type: ", "");
+                            currLine = currLine.replace("Type: ", "");
                             objType = currLine;
                         }
 
