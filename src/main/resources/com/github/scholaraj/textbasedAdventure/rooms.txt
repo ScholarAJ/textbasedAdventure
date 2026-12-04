@@ -1,0 +1,106 @@
+Forest
+You are in a small clearing, surrounded by pine trees and wildlife. Beams of sunshine
+pierce through the pine needles, making this otherwise desolate scene pleasant.
+You are completely alone, save for the local plants and fauna. On the ground
+in front of you lies a small diary with a lock on the cover. To the east is
+a large oak tree, whose roots protrude from under a small hill. Under this tree are
+a few small stones, but one of them looks oddly round. To the west is a sleeping troll,
+who snores ominously. Straight ahead to the north is a path through the trees, leading to
+a courtyard.
+Adjacent_Rooms: N- Courtyard
+Environment: Tree, Troll, Stone
+Inventory: Lckd_Diary, Key_1
+End
+
+Courtyard 
+You have arrived at the grounds of a large, mysterious-looking castle.
+The same pines from the forest stand tall like sentinels guarding the property.
+The sky is overcast, a cool, howling wind brushing against your light clothing.
+The courtyard has little signs of life. Human life, that is. To your west lies the
+castle moat, which appears emptied, yet covered with vines and moss. A large,
+dilapidated bridge stretches out from the castle, the cobblestone structure looking worn
+and loose. Further to your north is a small lake, with a few fish paddling in the water. To
+the south is the forest from which you came.
+Adjacent_Rooms: S- Forest, N- Lake, W- 1st_Floor
+Environment: Moat, Bridge, Castle, Lake
+Inventory: None
+End
+
+Lake
+You step down onto a sandy shore, your shoes leaving light prints.
+Strangely, another trail of shoeprints indicates that another has been
+here before you. Next to you lies a large shovel, and in front of you appears to
+be the corner of a wooden chest, just peeking out of the sand. You can see a large,
+rainbow-scaled fish splashing beneath the surface of the lake. Its speed is quite
+remarkable.
+Adjacent_Rooms: S- Courtyard
+Environment: Chest, Fish, Prints
+Inventory: Key_2, Trident, Diamond_Tear
+End
+
+1st_Floor
+You step through the large, bulky double-doors of the castle foyer. You find yourself
+in a vast, open space surrounded by painted walls, each decorated with colorful symbols like
+moons and stars. Above you is a dark blue ceiling speckled with glittering dots. The floor is
+tiled, with a glossy black-and-white checkerboard design. To the west is a tall staircase with
+red carpet and ornate rails. At the top of this staircase is a double set of doors, adorned
+with a large golden star and a strange octagonal keyhole. To the south is a spiral stone
+staircase leading to a dark cellar. To the north is a set of three more doors, but only
+a spruce door in the center appears useable. The others are boarded up and nailed down.
+To the east is the door you came through.
+Adjacent_Rooms: N- Art_Gallery, S- Cellar, E- Courtyard, W- 2nd_Floor
+Environment: Star_Doors, Staircase, Spiral_Staircase, Spruce_Door
+Inventory: None
+End
+
+Art_Gallery
+When you pass through the plain spruce door, you find yourself in an L-shaped corridor with
+red carpet and pearly white walls. The walls are decorated with gold trim, as well as frames
+of different shapes and sizes. One catches your eye. It's a small rectangular frame, but the
+canvas appears totally blank. There's a bulge in the center, as if something is hidden
+behind it. Attached to the wall next to it is a large torch. There is also a bookshelf
+around the corner, packed with books on various subjects such as alchemy, magic, and the
+history of different kingdoms. A golden book is slightly loose from the rest, as if someone 
+had recently read it. Atop the bookshelf are a collection of vials, one of which is filled
+with a strange green liquid.
+Adjacent_Rooms: S- 1st_Floor
+Environment: Bookshelf, Gold_Book, Blank_Frame
+Inventory: Octa_Key, Grn_Vial, Torch
+End
+
+Cellar 
+As you venture down the stairs into the cellar, you realize that it is almost
+pitch-black at the bottom. You cannot see anything except for the vague outline
+of a gargoyle statue. There are no doors that you can make out, but it is
+entirely possible that it is too dark to see them.
+Adjacent_Rooms: N- 1st_Floor
+Environment: Statue, Rug, Wall_Mount
+Inventory: Flame_Ruby, Shield
+End
+
+2nd_Floor
+As you pass through the star-adorned door, you find yourself at the bottom of a towering staircase,
+filled with stone-tiled steps. As you gaze at the top, you can just barely make out a hallway which
+is covered in shadows. The walls on either side are covered in strange, abstract paintings full of
+eyeballs, hands, and bizarre landscapes that you can only witness in dreams. When you scaled the
+staircase however, none of these was what caught your eye. Rather, the first thing
+you witnessed was a red hooded figure on the second-to-last step. You could vaguely make out
+the words of an incantation, the figure's hands glowing like hot coals over an open flame.
+Adjacent_Rooms: W- Mirror_Room, E- 1st_Floor
+Environment: Steps, Figure, Hallway
+Inventory: None
+End
+
+Mirror_Room
+With light now filling the room at the top of the staircase, you can make out
+three mirrors straight ahead on the east wall, divided by two columns. Two
+columns also surround the entrance. On closer inspection, each column has
+a pedestal attached, which holds a sculpture. The four sculptures you see
+are each themed after one of the four elements: earth, fire, wind, and water.
+The earth sculpture is emerald green, while the fire sculpture is crimson, the
+wind sculpture cyan, and the water sculpture a deep blue. Included at the base
+of each pedestal is a gem-shaped slot.
+Adjacent_Rooms: E- 2nd_Floor
+Environment: Left_Mirror, Right_Mirror, Center_Mirror, Earth_Sculpt, Fire_Sculpt, Wind_Sculpt, Water_Sculpt
+Inventory: None
+End
