@@ -15,14 +15,13 @@ Unnecessary whitespace can lead to unexpected output! */
 // Class for reading files
 public class ReadData {
 
-    /* Method to read room data
+    // Method to read room data
 
-    NOTE: Make sure to use after initializing an 
-    Item and Obj ArrayList! */
     public static HashMap<String, Room> readLvData(ArrayList<Item> itemList, ArrayList<Obj> objList) {
 
         try (BufferedReader roomReader = new BufferedReader(new FileReader("src/main/resources/com/github/scholaraj/textbasedAdventure/rooms.txt"))) {
             
+            // HashMap to store each room's data
             HashMap<String, Room> gameMap = new HashMap<String, Room>();
 
             String roomName = "";
@@ -147,7 +146,12 @@ public class ReadData {
 
                     if (westAdj != null) room.setWest(westAdj);
 
-                    
+                    // Add new room data to game's map
+                    gameMap.put(room.getRoomName(), room);
+
+                    // Reset variables for next loop
+                    roomName = ""; roomDesc = "";
+                    northAdj = null; southAdj = null; eastAdj = null; westAdj = null; objNames = null; itemNames = null;
 
                 }
 

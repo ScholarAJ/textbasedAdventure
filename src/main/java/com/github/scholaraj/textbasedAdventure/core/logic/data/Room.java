@@ -175,4 +175,9 @@ public class Room {
         westAdj = westRoom;
     }
 
+    @Override 
+    public String toString() {
+        return roomName + "\n" + roomDesc;
+    }
+
 }
