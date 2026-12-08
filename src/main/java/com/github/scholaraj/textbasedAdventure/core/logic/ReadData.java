@@ -109,6 +109,8 @@ public class ReadData {
                             roomDesc += currLine;
                         }
 
+                        currLine = roomReader.readLine();
+
                     }
 
                     roomName = roomName.trim();

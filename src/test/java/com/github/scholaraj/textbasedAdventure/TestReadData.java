@@ -67,7 +67,7 @@ public class TestReadData {
                 ArrayList<Item> itemList = ReadData.readItems();
                 ArrayList<Obj> objList = ReadData.readObjs();
 
-                HashMap<String, Room> gameMap = ReadData.readLvData(null, null);
+                HashMap<String, Room> gameMap = ReadData.readLvData(itemList, objList);
 
                 assertNotNull(gameMap);
 
@@ -84,7 +84,7 @@ public class TestReadData {
                 roomNames[6] = "2nd_Floor";
                 roomNames[7] = "Mirror_Room";
 
-                for (String name : roomNames) System.out.println(gameMap.get(name));
+                for (String name : roomNames) System.out.println(gameMap.get(name) + "\n");
 
             }
     
