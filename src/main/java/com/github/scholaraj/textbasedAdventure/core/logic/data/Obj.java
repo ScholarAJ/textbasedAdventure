@@ -33,4 +33,9 @@ public class Obj {
         return objType;
     }
 
+    @Override 
+    public String toString() {
+        return objName + " (" + objType + ") - " + objDesc;
+    }
+
 }

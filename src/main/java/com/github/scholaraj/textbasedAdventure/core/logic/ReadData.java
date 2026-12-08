@@ -6,37 +6,200 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 /* NOTE: When pulling data from a file, be extra cautious of trailing whitespace! 
 Unnecessary whitespace can lead to unexpected output! */
 
 // Class for reading files
 public class ReadData {
 
-    /*public static Room readLvData() {
+    // Method to read room data
 
-    }*/
+    public static HashMap<String, Room> readLvData(ArrayList<Item> itemList, ArrayList<Obj> objList) {
+
+        try (BufferedReader roomReader = new BufferedReader(new FileReader("src/main/resources/com/github/scholaraj/textbasedAdventure/rooms.txt"))) {
+            
+            // HashMap to store each room's data
+            HashMap<String, Room> gameMap = new HashMap<String, Room>();
+
+            String roomName = "";
+            String roomDesc = "";
+
+            String northAdj = null;
+            String southAdj = null;
+            String eastAdj = null;
+            String westAdj = null;
+
+            String[] objNames = null;
+            String[] itemNames = null;
+
+            String currLine = roomReader.readLine();
+
+            // While loop to iterate through file
+            while (currLine != null) {
+
+                if (!currLine.equals("")) {
+
+                    roomName = currLine;
+
+                    currLine = roomReader.readLine();
+
+                    // While not at end of room's data, keep iterating until all data is retrieved
+                    while (!currLine.equals("End")) {
+
+                        // If currLine is adjacent rooms, remove "Adjacent_Rooms: " String and assign adjacent room data 
+                        if (currLine.contains("Adjacent_Rooms: ")) {
+
+                            currLine = currLine.replace("Adjacent_Rooms: ", "");
+
+                            String[] adjacentRooms = currLine.split(", ");
+
+                            for (int i = 0; i < adjacentRooms.length; i++) {
+
+                                if (adjacentRooms[i].contains("N- ")) {
+                                    adjacentRooms[i] = adjacentRooms[i].replace("N- ", "");
+                                    northAdj = adjacentRooms[i];
+                                }
+
+                                else if (adjacentRooms[i].contains("S- ")) {
+                                    adjacentRooms[i] = adjacentRooms[i].replace("S- ", "");
+                                    southAdj = adjacentRooms[i];
+                                }
+
+                                else if (adjacentRooms[i].contains("E- ")) {
+                                    adjacentRooms[i] = adjacentRooms[i].replace("E- ", "");
+                                    eastAdj = adjacentRooms[i];
+                                }
+
+                                else if (adjacentRooms[i].contains("W- ")) {
+                                    adjacentRooms[i] = adjacentRooms[i].replace("W- ", "");
+                                    westAdj = adjacentRooms[i];
+                                }
+
+                            }
+
+                        }
+
+                        // Else if currLine is environment data, remove "Environment: " String and store in objNames 
+                        else if (currLine.contains("Environment: ")) {
+
+                            currLine = currLine.replace("Environment: ", "");
+
+                            objNames = currLine.split(", ");
+
+                        }
+
+                        // Else if currLine is inventory data, remove "Inventory: " String and store in itemNames 
+                        else if (currLine.contains("Inventory: ")) {
+
+                            currLine = currLine.replace("Inventory: ", "");
+
+                            if (!currLine.equals("None")) itemNames = currLine.split(", ");
+
+                        }
+
+                        // Otherwise, concatenate roomDesc with currLine
+                        else {
+
+                            // If room's description is not currently empty, add space for next line
+                            if (!roomDesc.isEmpty()) roomDesc += " ";
+
+                            roomDesc += currLine;
+                        }
+
+                        currLine = roomReader.readLine();
+
+                    }
+
+                    roomName = roomName.trim();
+                    roomDesc = roomDesc.trim();
+
+                    Room room = new Room(roomName, roomDesc);
+
+                    // If array of item names is not null, add items to room's inventory
+                    if (itemNames != null) {
+
+                        for (String name : itemNames) {
+                            for (Item item : itemList) {
+                                if (item.getName().equals(name)) room.addRoomItem(item);
+                            }
+                        }
+
+                    }
+                    
+                    // If array of obj names is not null, add entities to room's environment
+                    if (objNames != null) {
+
+                        for (String name : objNames) {
+                            for (Obj obj : objList) {
+                                if (obj.getName().equals(name)) room.addRoomObj(obj);
+                            }
+                        }
+
+                    }
+
+                    if (northAdj != null) room.setNorth(northAdj);
+
+                    if (southAdj != null) room.setSouth(southAdj);
+
+                    if (eastAdj != null) room.setEast(eastAdj);
+
+                    if (westAdj != null) room.setWest(westAdj);
+
+                    // Add new room data to game's map
+                    gameMap.put(room.getRoomName(), room);
+
+                    // Reset variables for next loop
+                    roomName = ""; roomDesc = "";
+                    northAdj = null; southAdj = null; eastAdj = null; westAdj = null; objNames = null; itemNames = null;
+
+                }
+
+                currLine = roomReader.readLine();
+
+            }
+
+            return gameMap;
+
+        }
+
+        catch (IOException error) {
+
+            error.printStackTrace();
+
+            return null;
+
+        }
+
+    }
 
     // Method to read item data
-    public static Item readItem(String itemName) {
+    public static ArrayList<Item> readItems() {
 
         // Try with resources block
-        // Note: Need to edit later to use getResourceAsStream()
         try (BufferedReader itemReader = new BufferedReader(new FileReader("src/main/resources/com/github/scholaraj/textbasedAdventure/items.txt"))) {
 
-            // Item variable declaration
-            Item item;
+            // Initializes Item ArrayList
+            ArrayList<Item> itemList = new ArrayList<Item>();
 
             // Initializes itemDesc with empty String
             String itemDesc = "";
+
+            // Initializes itemName with empty STring
+            String itemName = "";
 
             // Retrieves first line from itemReader
             String currLine = itemReader.readLine();
 
             // While loop to iterate through file
             while (currLine != null) {
+                
+                if (!currLine.equals("")) {
 
-                // If item name is found in file, retrieve data
-                if (itemName.equals(currLine)) {
+                    // Assign name stored in currLine to itemName
+                    itemName = currLine;
 
                     // Retrieves next line from itemReader
                     currLine = itemReader.readLine();
@@ -55,6 +218,19 @@ public class ReadData {
 
                     }
 
+                    // Trim whitespace for both itemName and itemDesc
+                    itemName = itemName.trim();
+                    itemDesc = itemDesc.trim();
+
+                    // Create a new Item object with itemName and itemDesc Strings
+                    Item item = new Item(itemName, itemDesc);
+
+                    // Add new item to ArrayList
+                    itemList.add(item);
+
+                    // Clear itemDesc for next loop
+                    itemDesc = "";
+
                 }
 
                 // Retrieves next line from itemReader
@@ -62,14 +238,10 @@ public class ReadData {
 
             }
 
-            // Trims leading and trailing whitespace
-            itemDesc = itemDesc.trim();
+            // Closes BufferedReader
+            itemReader.close();
 
-            /* Ternary operator: if item description is not empty, create new Item object, 
-            otherwise assign null to item variable */
-            item = (!itemDesc.isEmpty()) ? new Item(itemName, itemDesc) : null;
-
-            return item;
+            return itemList;
 
         }
 
@@ -85,17 +257,20 @@ public class ReadData {
     }
 
     // Method to read entity data
-    public static Obj readObj(String objName) {
+    public static ArrayList<Obj> readObjs() {
 
         // Try with resources block
-        // Note: Need to edit later to use getResourceAsStream()
         try (BufferedReader objReader = new BufferedReader(new FileReader("src/main/resources/com/github/scholaraj/textbasedAdventure/obj.txt"))) {
 
-            // Entity variable declaration
-            Obj obj;
+            // Initializes Obj ArrayList
+            ArrayList<Obj> objList = new ArrayList<Obj>();
+
+            // Initializes objName with empty String
+            String objName = ""; 
 
             // Initializes objDesc with empty String
             String objDesc = "";
+
             // Initializes objType with empty String
             String objType = "";
 
@@ -105,11 +280,13 @@ public class ReadData {
             // While loop to iterate through file
             while (currLine != null) {
 
-                // If entity name is found in file, retrieve data
-                if (objName.equals(currLine)) {
+                if (!currLine.equals("")) {
+
+                    // Assigns name stored in currLine to objName
+                    objName = currLine;
 
                     // Retrieves next line from objReader
-                    currLine = objReader.readLine().trim();
+                    currLine = objReader.readLine();
 
                     // While not at end of entity's data, keep iterating until all data is retrieved
                     while (!currLine.equals("End")) {
@@ -134,6 +311,20 @@ public class ReadData {
 
                     }
 
+                    // Trim whitespace for objName, objDesc, and objType
+                    objName = objName.trim();
+                    objDesc = objDesc.trim();
+                    objType = objType.trim();
+
+                    // Create new Obj object with objName, objDesc, and objType Strings
+                    Obj obj = new Obj(objName, objDesc, objType);
+
+                    // Add new entity to ArrayList
+                    objList.add(obj);
+
+                    // Clear objDesc for next loop
+                    objDesc = "";
+
                 }
 
                 // Retrieves next line from objReader
@@ -141,14 +332,10 @@ public class ReadData {
 
             }
 
-            // Trims leading and trailing whitespace
-            objDesc = objDesc.trim();
+            // Closes BufferedReader
+            objReader.close();
 
-            /* Ternary operator: if entity description and type are not empty, create 
-            new Obj object, otherwise assign null to obj variable */
-            obj = (!objDesc.isEmpty() && !objType.isEmpty()) ? new Obj(objName, objDesc, objType) : null;
-
-            return obj;
+            return objList;
 
         }
 
