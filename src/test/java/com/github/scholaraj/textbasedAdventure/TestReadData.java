@@ -37,7 +37,7 @@ public class TestReadData {
 
     // Method to test reading entity data
     @Test 
-    void testReadObj() {
+    void testReadObjs() {
 
         assertAll("Valid entity input", 
         

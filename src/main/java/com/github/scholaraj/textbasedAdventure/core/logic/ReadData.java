@@ -7,6 +7,7 @@ import java.io.FileReader;
 import java.io.IOException;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 /* NOTE: When pulling data from a file, be extra cautious of trailing whitespace! 
 Unnecessary whitespace can lead to unexpected output! */
@@ -14,9 +15,15 @@ Unnecessary whitespace can lead to unexpected output! */
 // Class for reading files
 public class ReadData {
 
-    /*public static Room readLvData() {
+    /* Method to read room data
 
-    }*/
+    NOTE: Make sure to use after initializing an 
+    Item and Obj ArrayList! */
+    public static HashMap<String, Room> readLvData(ArrayList<Item> itemList, ArrayList<>) {
+
+        
+
+    }
 
     // Method to read item data
     public static ArrayList<Item> readItems() {
