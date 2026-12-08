@@ -73,19 +73,6 @@ public class TestReadData {
 
                 assertFalse(gameMap.isEmpty());
 
-                String[] roomNames = new String[8];
-
-                roomNames[0] = "Forest";
-                roomNames[1] = "Courtyard";
-                roomNames[2] = "Lake";
-                roomNames[3] = "1st_Floor";
-                roomNames[4] = "Art_Gallery";
-                roomNames[5] = "Cellar";
-                roomNames[6] = "2nd_Floor";
-                roomNames[7] = "Mirror_Room";
-
-                for (String name : roomNames) System.out.println(gameMap.get(name) + "\n");
-
             }
     
         );
