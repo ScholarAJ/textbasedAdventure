@@ -19,9 +19,153 @@ public class ReadData {
 
     NOTE: Make sure to use after initializing an 
     Item and Obj ArrayList! */
-    public static HashMap<String, Room> readLvData(ArrayList<Item> itemList, ArrayList<>) {
+    public static HashMap<String, Room> readLvData(ArrayList<Item> itemList, ArrayList<Obj> objList) {
 
-        
+        try (BufferedReader roomReader = new BufferedReader(new FileReader("src/main/resources/com/github/scholaraj/textbasedAdventure/rooms.txt"))) {
+            
+            HashMap<String, Room> gameMap = new HashMap<String, Room>();
+
+            String roomName = "";
+            String roomDesc = "";
+
+            String northAdj = null;
+            String southAdj = null;
+            String eastAdj = null;
+            String westAdj = null;
+
+            String[] objNames = null;
+            String[] itemNames = null;
+
+            String currLine = roomReader.readLine();
+
+            // While loop to iterate through file
+            while (currLine != null) {
+
+                if (!currLine.equals("")) {
+
+                    roomName = currLine;
+
+                    currLine = roomReader.readLine();
+
+                    // While not at end of room's data, keep iterating until all data is retrieved
+                    while (!currLine.equals("End")) {
+
+                        // If currLine is adjacent rooms, remove "Adjacent_Rooms: " String and assign adjacent room data 
+                        if (currLine.contains("Adjacent_Rooms: ")) {
+
+                            currLine = currLine.replace("Adjacent_Rooms: ", "");
+
+                            String[] adjacentRooms = currLine.split(", ");
+
+                            for (int i = 0; i < adjacentRooms.length; i++) {
+
+                                if (adjacentRooms[i].contains("N- ")) {
+                                    adjacentRooms[i] = adjacentRooms[i].replace("N- ", "");
+                                    northAdj = adjacentRooms[i];
+                                }
+
+                                else if (adjacentRooms[i].contains("S- ")) {
+                                    adjacentRooms[i] = adjacentRooms[i].replace("S- ", "");
+                                    southAdj = adjacentRooms[i];
+                                }
+
+                                else if (adjacentRooms[i].contains("E- ")) {
+                                    adjacentRooms[i] = adjacentRooms[i].replace("E- ", "");
+                                    eastAdj = adjacentRooms[i];
+                                }
+
+                                else if (adjacentRooms[i].contains("W- ")) {
+                                    adjacentRooms[i] = adjacentRooms[i].replace("W- ", "");
+                                    westAdj = adjacentRooms[i];
+                                }
+
+                            }
+
+                        }
+
+                        // Else if currLine is environment data, remove "Environment: " String and store in objNames 
+                        else if (currLine.contains("Environment: ")) {
+
+                            currLine = currLine.replace("Environment: ", "");
+
+                            objNames = currLine.split(", ");
+
+                        }
+
+                        // Else if currLine is inventory data, remove "Inventory: " String and store in itemNames 
+                        else if (currLine.contains("Inventory: ")) {
+
+                            currLine = currLine.replace("Inventory: ", "");
+
+                            if (!currLine.equals("None")) itemNames = currLine.split(", ");
+
+                        }
+
+                        // Otherwise, concatenate roomDesc with currLine
+                        else {
+
+                            // If room's description is not currently empty, add space for next line
+                            if (!roomDesc.isEmpty()) roomDesc += " ";
+
+                            roomDesc += currLine;
+                        }
+
+                    }
+
+                    roomName = roomName.trim();
+                    roomDesc = roomDesc.trim();
+
+                    Room room = new Room(roomName, roomDesc);
+
+                    // If array of item names is not null, add items to room's inventory
+                    if (itemNames != null) {
+
+                        for (String name : itemNames) {
+                            for (Item item : itemList) {
+                                if (item.getName().equals(name)) room.addRoomItem(item);
+                            }
+                        }
+
+                    }
+                    
+                    // If array of obj names is not null, add entities to room's environment
+                    if (objNames != null) {
+
+                        for (String name : objNames) {
+                            for (Obj obj : objList) {
+                                if (obj.getName().equals(name)) room.addRoomObj(obj);
+                            }
+                        }
+
+                    }
+
+                    if (northAdj != null) room.setNorth(northAdj);
+
+                    if (southAdj != null) room.setSouth(southAdj);
+
+                    if (eastAdj != null) room.setEast(eastAdj);
+
+                    if (westAdj != null) room.setWest(westAdj);
+
+                    
+
+                }
+
+                currLine = roomReader.readLine();
+
+            }
+
+            return gameMap;
+
+        }
+
+        catch (IOException error) {
+
+            error.printStackTrace();
+
+            return null;
+
+        }
 
     }
 
@@ -29,7 +173,6 @@ public class ReadData {
     public static ArrayList<Item> readItems() {
 
         // Try with resources block
-        // Note: Need to edit later to use getResource() or getResourceAsStream()
         try (BufferedReader itemReader = new BufferedReader(new FileReader("src/main/resources/com/github/scholaraj/textbasedAdventure/items.txt"))) {
 
             // Initializes Item ArrayList
@@ -111,7 +254,6 @@ public class ReadData {
     public static ArrayList<Obj> readObjs() {
 
         // Try with resources block
-        // Note: Need to edit later to use getResource() or getResourceAsStream()
         try (BufferedReader objReader = new BufferedReader(new FileReader("src/main/resources/com/github/scholaraj/textbasedAdventure/obj.txt"))) {
 
             // Initializes Obj ArrayList

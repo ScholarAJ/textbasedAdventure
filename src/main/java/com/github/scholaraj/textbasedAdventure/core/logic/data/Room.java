@@ -31,6 +31,26 @@ public class Room {
 
     }
 
+    public Room(String name, String desc, ArrayList<Obj> environment) {
+
+        roomName = name;
+        roomDesc = desc;
+
+        roomEnv = environment;
+        roomInv = new ArrayList<Item>();
+
+    }
+
+    public Room(String name, String desc) {
+
+        roomName = name;
+        roomDesc = desc;
+
+        roomEnv = new ArrayList<Obj>();
+        roomInv = new ArrayList<Item>();
+
+    }
+
     // Getter for roomNate
     public String getRoomName() {
         return roomName;
