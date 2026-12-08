@@ -1,4 +1,4 @@
-package com.github.scholaraj.textbasedAdventure.core.logic;
+package com.github.scholaraj.textbasedAdventure.core.logic.state;
 
 import com.github.scholaraj.textbasedAdventure.core.logic.data.*;
 

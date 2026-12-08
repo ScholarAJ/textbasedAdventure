@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-import com.github.scholaraj.textbasedAdventure.core.logic.ReadData;
 import com.github.scholaraj.textbasedAdventure.core.logic.data.*;
+import com.github.scholaraj.textbasedAdventure.core.logic.state.ReadData;
 
 import java.util.ArrayList;
 import java.util.HashMap;
