@@ -9,7 +9,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import com.github.scholaraj.textbasedAdventure.core.logic.data.*;
 import com.github.scholaraj.textbasedAdventure.core.logic.state.ReadData;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 
 public class TestReadData {
@@ -24,11 +23,11 @@ public class TestReadData {
 
             () -> {
 
-                ArrayList<Item> testList = ReadData.readItems();
+                HashMap<String, Item> testMap = ReadData.readItems();
 
-                assertNotNull(testList);
+                assertNotNull(testMap);
 
-                assertFalse(testList.isEmpty());
+                assertFalse(testMap.isEmpty());
 
             }
 
@@ -44,11 +43,11 @@ public class TestReadData {
         
             () -> {
 
-                ArrayList<Obj> testList = ReadData.readObjs();
+                HashMap<String, Obj> testMap = ReadData.readObjs();
 
-                assertNotNull(testList);
+                assertNotNull(testMap);
 
-                assertFalse(testList.isEmpty());
+                assertFalse(testMap.isEmpty());
 
             }
             
@@ -64,8 +63,8 @@ public class TestReadData {
 
             () -> {
 
-                ArrayList<Item> itemList = ReadData.readItems();
-                ArrayList<Obj> objList = ReadData.readObjs();
+                HashMap<String, Item> itemList = ReadData.readItems();
+                HashMap<String, Obj> objList = ReadData.readObjs();
 
                 HashMap<String, Room> gameMap = ReadData.readLvData(itemList, objList);
 
