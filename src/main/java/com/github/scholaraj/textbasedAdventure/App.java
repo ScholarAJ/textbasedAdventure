@@ -13,8 +13,8 @@ public class App {
     public static void main(String[] args) {
 
         // Reading in game data...
-        ArrayList<Item> itemList = ReadData.readItems();
-        ArrayList<Obj> objList = ReadData.readObjs();
+        HashMap<String, Item> itemList = ReadData.readItems();
+        HashMap<String, Obj> objList = ReadData.readObjs();
         HashMap<String, Room> gameMap = ReadData.readLvData(itemList, objList);
 
         Scanner scnr = new Scanner(System.in);
@@ -63,8 +63,8 @@ public class App {
 
     public static void forestLogic(GameState state, String input) {
 
-        ArrayList<Item> itemList = state.getCurrPlayer().getLastRoom().getRoomInv();
-        ArrayList<Obj> objList = state.getCurrPlayer().getLastRoom().getRoomEnv();
+        HashMap<String, Item> itemList = state.getCurrPlayer().getLastRoom().getRoomInv();
+        HashMap<String, Obj> objList = state.getCurrPlayer().getLastRoom().getRoomEnv();
 
         if (input.toLowerCase().contains("look") || input.toLowerCase().contains("look at")) {
 

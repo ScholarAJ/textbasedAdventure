@@ -3,7 +3,6 @@ package com.github.scholaraj.textbasedAdventure.core.logic.state;
 import com.github.scholaraj.textbasedAdventure.core.logic.data.*;
 
 import java.util.HashMap;
-import java.util.ArrayList;
 
 public class GameState {
     
@@ -38,13 +37,9 @@ public class GameState {
 
     public void updateObj(String entityName, String updatedDesc) {
 
-        ArrayList<Obj> roomEnv = currPlayer.getLastRoom().getRoomEnv();
-
-        for (int i = 0; i < roomEnv.size(); i++) {
-
-            if (entityName == roomEnv.get(i).getName()) roomEnv.get(i).setDesc(updatedDesc);
-
-        }
+        HashMap<String, Obj> roomEnv = currPlayer.getLastRoom().getRoomEnv();
+        Obj obj = roomEnv.get(entityName);
+        obj.setDesc(updatedDesc);
 
     }
 

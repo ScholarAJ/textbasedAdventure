@@ -1,6 +1,6 @@
 package com.github.scholaraj.textbasedAdventure.core.logic.data;
 
-import java.util.ArrayList;
+import java.util.HashMap;
 
 // Class representing room object
 public class Room {
@@ -11,9 +11,9 @@ public class Room {
     private String roomDesc;
 
     // Environment of room (stores entities)
-    private ArrayList<Obj> roomEnv;
+    private HashMap<String, Obj> roomEnv;
     // Inventory of room (stores items)
-    private ArrayList<Item> roomInv;
+    private HashMap<String, Item> roomInv;
 
     // Variables for adjacent rooms 
     private String northAdj;
@@ -21,7 +21,7 @@ public class Room {
     private String eastAdj;
     private String westAdj;
 
-    public Room(String name, String desc, ArrayList<Obj> environment, ArrayList<Item> inventory) {
+    public Room(String name, String desc, HashMap<String, Obj> environment, HashMap<String, Item> inventory) {
 
         roomName = name;
         roomDesc = desc;
@@ -31,13 +31,13 @@ public class Room {
 
     }
 
-    public Room(String name, String desc, ArrayList<Obj> environment) {
+    public Room(String name, String desc, HashMap<String, Obj> environment) {
 
         roomName = name;
         roomDesc = desc;
 
         roomEnv = environment;
-        roomInv = new ArrayList<Item>();
+        roomInv = new HashMap<String, Item>();
 
     }
 
@@ -46,8 +46,8 @@ public class Room {
         roomName = name;
         roomDesc = desc;
 
-        roomEnv = new ArrayList<Obj>();
-        roomInv = new ArrayList<Item>();
+        roomEnv = new HashMap<String, Obj>();
+        roomInv = new HashMap<String, Item>();
 
     }
 
@@ -63,11 +63,11 @@ public class Room {
 
     /* Getter for roomInv 
     Returns copy of ArrayList */
-    public ArrayList<Item> getRoomInv() {
+    public HashMap<String, Item> getRoomInv() {
 
-        ArrayList<Item> copyInv = new ArrayList<Item>();
+        HashMap<String, Item> copyInv = new HashMap<String, Item>();
 
-        copyInv.addAll(roomInv);
+        copyInv.putAll(roomInv);
 
         return copyInv;
 
@@ -75,36 +75,21 @@ public class Room {
 
     // Method to add item to roomInv
     public void addRoomItem(Item item) {
-        roomInv.add(item);
+        roomInv.put(item.getName(), item);
     }
 
     // Method to remove item from roomInv
     public Item removeRoomItem(String itemName) {
-        
-        Item removedItem = null;
-
-        for (int i = 0; i < roomInv.size(); i++) {
-
-            Item currItem = roomInv.get(i);
-
-            if (currItem.getName() == itemName) {
-                roomInv.remove(i);
-                removedItem = currItem;
-            }
-
-        }
-
-        return removedItem;
-
+        return roomInv.remove(itemName);
     }
 
     /* Getter for roomEnv 
     Returns copy of ArrayList */
-    public ArrayList<Obj> getRoomEnv() {
+    public HashMap<String, Obj> getRoomEnv() {
 
-        ArrayList<Obj> copyEnv = new ArrayList<Obj>();
+        HashMap<String, Obj> copyEnv = new HashMap<String, Obj>();
 
-        copyEnv.addAll(roomEnv);
+        copyEnv.putAll(roomEnv);
 
         return copyEnv;
 
@@ -112,27 +97,12 @@ public class Room {
 
     // Method to add obj to roomEnv
     public void addRoomObj(Obj obj) {
-        roomEnv.add(obj);
+        roomEnv.put(obj.getName(), obj);
     }
 
     // Method to remove obj from roomEnv
     public Obj removeRoomObj(String objName) {
-        
-        Obj removedObj = null;
-
-        for (int i = 0; i < roomEnv.size(); i++) {
-
-            Obj currObj = roomEnv.get(i);
-
-            if (currObj.getName() == objName) {
-                roomEnv.remove(i);
-                removedObj = currObj;
-            }
-
-        }
-
-        return removedObj;
-
+        return roomEnv.remove(objName);
     }
 
     // Getter for northAdj
