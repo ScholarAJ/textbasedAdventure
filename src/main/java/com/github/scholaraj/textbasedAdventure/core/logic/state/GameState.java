@@ -48,4 +48,12 @@ public class GameState {
 
     }
 
+    public HashMap<String, Room> getMap() {
+        return gameMap;
+    }
+
+    public Player getCurrPlayer() {
+        return currPlayer;
+    }
+
 }
