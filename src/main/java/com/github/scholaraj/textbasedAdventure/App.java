@@ -69,17 +69,7 @@ public class App {
         if (input.toLowerCase().contains("look") || input.toLowerCase().contains("look at")) {
 
             if (input.equalsIgnoreCase("look troll") || input.equalsIgnoreCase("look at troll")) {
-                
-                Obj Troll;
 
-                for (Obj obj : objList) {
-                    if (obj.getName().equals("Troll")) {
-
-                    }
-                }
-
-                System.out.println("\n" + );
-                
             }
 
             else if (input.equalsIgnoreCase("look tree") || input.equalsIgnoreCase("look at tree")) {
