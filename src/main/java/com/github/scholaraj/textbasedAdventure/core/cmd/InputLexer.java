@@ -16,8 +16,8 @@ public class InputLexer {
     <Use> -> (USE | use) <Item_name>
 
     <Item_name> -> String
-    <Direction> -> ("north" | "south" | "east" | "west" | "N" | "S" | "E" | "W")
-    <Obj> -> String */
+    <Direction> -> (("north" | "NORTH") | ("south" | "SOUTH") | ("east" | "EAST") | ("west" | "WEST") | ("N" | "n") | ("S" | "s") | ("E" | "e") | ("W" | "w"))
+    <Obj> -> (String | <Item_name>) */
 
     // Method to break user input into tokens
     public static ArrayList<Token> tokenize(String input) {
@@ -136,14 +136,14 @@ public class InputLexer {
         else if (cmdToken == Token.MOVE) {
 
             // If lexeme is "N", "S", "E", or "W" assign token with value of DIRECTION
-            if (lexeme.equals("N") || lexeme.equals("S") || lexeme.equals("E") || lexeme.equals("W")) {
+            if (lexeme.toUpperCase().equals("N") || lexeme.equals("S") || lexeme.equals("E") || lexeme.equals("W")) {
 
                 token = Token.DIRECTION;
 
             }
 
             // Otherwise, if lexeme is "north", "south", "east", or "west", assign token with value of DIRECTION
-            else if (lexeme.equals("north") || lexeme.equals("south") || lexeme.equals("east") || lexeme.equals("west")) {
+            else if (lexeme.toLowerCase().equals("north") || lexeme.equals("south") || lexeme.equals("east") || lexeme.equals("west")) {
 
                 token = Token.DIRECTION;
 
