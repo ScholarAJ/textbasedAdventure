@@ -43,7 +43,21 @@ public class App {
         while (!userInput.equals("quit") && !userInput.equals("QUIT")) {
 
             if (validateInput(userInput)) {
-                forestLogic(state, userInput);
+                
+                if (userInput.toLowerCase().contains("look") || userInput.toLowerCase().contains("look at")) {
+
+                }
+
+                else if (userInput.toLowerCase().contains("take")) { 
+
+                }
+
+                else if (userInput.toLowerCase().contains("move")) {
+
+                }
+
+                else if (userInput.toLowerCase().contains("use")) {
+
             }
 
             System.out.print(currPlayer.getName() + " > ");
