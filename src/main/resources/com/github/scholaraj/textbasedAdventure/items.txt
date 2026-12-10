@@ -3,7 +3,7 @@ A jeweled dagger you found on your person.
 Freshly sharpened.
 End
 
-Lckd_Diary
+Diary
 A leather-bound diary with a keyed padlock attached
 to its strap.
 End
@@ -30,11 +30,11 @@ Diamond_Tear
 A strange jewel fashioned in the shape of a tear.
 End
 
-Octa_Key
+Octagonal_Key
 An octagonal key you found inside a blank canvas.
 End
 
-Grn_Vial
+Green_Vial
 A green potion that sizzles when you shake it.
 End
 
