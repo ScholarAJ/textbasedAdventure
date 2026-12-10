@@ -9,7 +9,7 @@ who snores ominously. Straight ahead to the north is a path through the trees, l
 a courtyard.
 Adjacent_Rooms: N- Courtyard
 Environment: Tree, Troll, Stone
-Inventory: Lckd_Diary, Key_1
+Inventory: Diary, Key_1
 End
 
 Courtyard 
@@ -65,7 +65,7 @@ had recently read it. Atop the bookshelf are a collection of vials, one of which
 with a strange green liquid.
 Adjacent_Rooms: S- 1st_Floor
 Environment: Bookshelf, Gold_Book, Blank_Frame
-Inventory: Octa_Key, Grn_Vial, Torch
+Inventory: Octagonal_Key, Green_Vial, Torch
 End
 
 Cellar 
@@ -74,7 +74,7 @@ pitch-black at the bottom. You cannot see anything except for the vague outline
 of a gargoyle statue. There are no doors that you can make out, but it is
 entirely possible that it is too dark to see them.
 Adjacent_Rooms: N- 1st_Floor
-Environment: Statue, Rug, Wall_Mount
+Environment: Statue, Rug, Mount
 Inventory: Flame_Ruby, Shield
 End
 
@@ -101,6 +101,6 @@ The earth sculpture is emerald green, while the fire sculpture is crimson, the
 wind sculpture cyan, and the water sculpture a deep blue. Included at the base
 of each pedestal is a gem-shaped slot.
 Adjacent_Rooms: E- 2nd_Floor
-Environment: Left_Mirror, Right_Mirror, Center_Mirror, Earth_Sculpt, Fire_Sculpt, Wind_Sculpt, Water_Sculpt
+Environment: Left_Mirror, Right_Mirror, Center_Mirror, Earth_Sculpture, Fire_Sculpture, Wind_Sculpture, Water_Sculpture
 Inventory: None
 End

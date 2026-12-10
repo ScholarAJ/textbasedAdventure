@@ -48,17 +48,13 @@ public class GameLogic {
 
         // If player takes item and item exists, add it to inventory
         if(itemList.containsKey(param)) {
-            result = "\n" + "You now have the " + itemList.get(param).getName() + "!" + "\n";
+            result = "\n" + "You now have the " + param + "!" + "\n";
             state.obtainItem(param);
         }
 
         // Otherwise, notify player that item cannot be taken
-        else if (!itemList.containsKey(param)) {
-            result = "\n" + "You can't take this." + "\n";
-        }
-
         else {
-            result = "\n" + "You can't see any item like this" + "\n";
+            result = "\n" + "You can't take this." + "\n";
         }
 
         return result;
