@@ -58,6 +58,8 @@ public class App {
 
                 else if (userInput.toLowerCase().contains("use")) {
 
+                }
+
             }
 
             System.out.print(currPlayer.getName() + " > ");
