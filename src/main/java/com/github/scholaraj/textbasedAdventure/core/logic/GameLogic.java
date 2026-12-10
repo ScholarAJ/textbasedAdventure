@@ -10,54 +10,67 @@ import com.github.scholaraj.textbasedAdventure.core.logic.state.GameState;
 
 public class GameLogic {
 
-    public static void playerLook(String param, GameState state) {
+    public static String playerLook(String param, GameState state) {
 
         Player player = state.getCurrPlayer();
         Room currRoom = player.getLastRoom();
         HashMap<String, Obj> objList = currRoom.getRoomEnv(); 
         HashMap<String, Item> itemList = currRoom.getRoomInv(); 
+
+        String result;
         
         // If player looks at existing entity, print entity's description
         if ((objList.containsKey(param))) {
-            System.out.println("\n" + objList.get(param).getDesc() + "\n");
+            result = "\n" + objList.get(param).getDesc() + "\n";
         }
 
         // Else if player looks at item, print item's description
         else if ((itemList.containsKey(param))) {
-            System.out.println("\n" + itemList.get(param).getDesc() + "\n");
+            result = "\n" + itemList.get(param).getDesc() + "\n";
         }
 
         // Otherwise, if no valid entity exists, notify player
         else {
-            System.out.println("\n" + "You can't see anything like this in your surroundings." + "\n");
+            result = "\n" + "You can't see anything like this in your surroundings." + "\n";
         }
 
+        return result;
         
     }
 
-    public static void playerTake(String param, GameState state) {
+    public static String playerTake(String param, GameState state) {
 
         Player player = state.getCurrPlayer();
         Room currRoom = player.getLastRoom();
-        HashMap<String, Item> itemList = currRoom.getRoomInv(); 
+        HashMap<String, Item> itemList = currRoom.getRoomInv();
+        
+        String result;
 
         // If player takes item and item exists, add it to inventory
         if(itemList.containsKey(param)) {
-            System.out.println("\n" + "You now have the " + itemList.get(param).getName() + "!" + "\n");
+            result = "\n" + "You now have the " + itemList.get(param).getName() + "!" + "\n";
             state.obtainItem(param);
         }
 
         // Otherwise, notify player that item cannot be taken
         else if (!itemList.containsKey(param)) {
-            System.out.println("\n" + "You can't take this." + "\n");
+            result = "\n" + "You can't take this." + "\n";
         }
+
+        else {
+            result = "\n" + "You can't see any item like this" + "\n";
+        }
+
+        return result;
 
     }
 
-    public static void playerMove(String param, GameState state) {
+    public static String playerMove(String param, GameState state) {
 
         Player player = state.getCurrPlayer();
         Room currRoom = player.getLastRoom();
+
+        String result;
 
         // If player moves north and next room exists, change room
         if ((param.equals("N") || param.equals("north")) && currRoom.getNorth() != null) {
@@ -68,7 +81,7 @@ public class GameLogic {
             // Assigns currRoom with next room entered
             currRoom = player.getLastRoom();
 
-            System.out.println("\n" + currRoom.getRoomDesc() + "\n");
+            result = "\n" + currRoom.getRoomDesc() + "\n";
         }
 
         // If player moves south and next room exists, change room
@@ -80,7 +93,7 @@ public class GameLogic {
             // Assigns currRoom with next room entered
             currRoom = player.getLastRoom();
 
-            System.out.println("\n" + currRoom.getRoomDesc() + "\n");
+            result = "\n" + currRoom.getRoomDesc() + "\n";
         }
 
         // If player moves east and next room exists, change room
@@ -92,7 +105,7 @@ public class GameLogic {
             // Assigns currRoom with next room entered
             currRoom = player.getLastRoom();
 
-            System.out.println("\n" + currRoom.getRoomDesc() + "\n");
+            result = "\n" + currRoom.getRoomDesc() + "\n";
         }
 
         // If player moves west and next room exists, change room
@@ -104,34 +117,39 @@ public class GameLogic {
             // Assigns currRoom with next room entered
             currRoom = player.getLastRoom();
 
-            System.out.println("\n" + currRoom.getRoomDesc() + "\n");
+            result = "\n" + currRoom.getRoomDesc() + "\n";
         }
 
         // Otherwise, if direction or room are invalid, notify player
         else {
-            System.out.println("\n" + "You can't move in this direction." + "\n");
+            result = "\n" + "You can't move in this direction." + "\n";
         }
 
-        
+        return result;
+
     }
 
-    public static void playerUse(String param, GameState state) {
+    public static String playerUse(String param, GameState state) {
 
         Player player = state.getCurrPlayer();
 
+        String result;
+
         // If player uses diary and it exists, print following message
         if (param.equals("Diary") && player.getInv().containsKey(param)) {
-            System.out.println("\n" + "The diary is locked!" + "\n");
+            result = "\n" + "The diary is locked!" + "\n";
         }
 
         // If player uses diary and it exists, print following message
         else if (param.equals("Spellbook") && player.getInv().containsKey(param)) {
-            System.out.println("\n" + "Within the book, you can make out one spell of interest: \"Light as a feather.\"" + "\n");
+            result = "\n" + "Within the book, you can make out one spell of interest: \"Light as a feather.\"" + "\n";
         }
 
         else {
-            System.out.println("\n" + "You do not have this item!" + "\n");
+            result = "\n" + "You do not have this item!" + "\n";
         }
+
+        return result;
 
     }
 

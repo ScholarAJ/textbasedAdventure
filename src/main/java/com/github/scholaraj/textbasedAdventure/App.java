@@ -48,31 +48,31 @@ public class App {
                 if (userInput.toLowerCase().contains("look")) {
                     String param = userInput.toLowerCase().replace("look ", "");
                     param = formatParam(param);
-                    GameLogic.playerLook(param, state);
+                    System.out.println(GameLogic.playerLook(param, state));
                 }
 
                 else if (userInput.toLowerCase().contains("look at")) {
                     String param = userInput.toLowerCase().replace("look at ", "");
                     param = formatParam(param);
-                    GameLogic.playerLook(param, state);
+                    System.out.println(GameLogic.playerLook(param, state));
                 }
 
                 else if (userInput.toLowerCase().contains("take")) { 
                     String param = userInput.toLowerCase().replace("take ", "");
                     param = formatParam(param);
-                    GameLogic.playerTake(param, state);
+                    System.out.println(GameLogic.playerTake(param, state));
                 }
 
                 else if (userInput.toLowerCase().contains("move")) {
                     String param = userInput.toLowerCase().replace("look at ", "");
                     param = formatParam(param);
-                    GameLogic.playerMove(param, state);
+                    System.out.println(GameLogic.playerMove(param, state));
                 }
 
                 else if (userInput.toLowerCase().contains("use")) {
                     String param = userInput.toLowerCase().replace("use ", "");
                     param = formatParam(param);
-                    GameLogic.playerUse(param, state);
+                    System.out.println(GameLogic.playerUse(param, state));
                 }
 
             }
