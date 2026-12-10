@@ -60,7 +60,7 @@ public class GameLogic {
         Room currRoom = player.getLastRoom();
 
         // If player moves north and next room exists, change room
-        if ((param.toUpperCase().contains("N") || param.toLowerCase().contains("north")) && currRoom.getNorth() != null) {
+        if ((param.equals("N") || param.equals("north")) && currRoom.getNorth() != null) {
             
             // Change's player's current room
             state.moveRoom(state.getMap().get(currRoom.getNorth()));
@@ -72,7 +72,7 @@ public class GameLogic {
         }
 
         // If player moves south and next room exists, change room
-        else if ((param.toUpperCase().contains("S") || param.toLowerCase().contains("south")) && currRoom.getSouth() != null) {
+        else if ((param.equals("S") || param.equals("south")) && currRoom.getSouth() != null) {
             
             // Change's player's current room
             state.moveRoom(state.getMap().get(currRoom.getSouth()));
@@ -84,7 +84,7 @@ public class GameLogic {
         }
 
         // If player moves east and next room exists, change room
-        else if ((param.toUpperCase().contains("E") || param.toLowerCase().contains("east")) && currRoom.getEast() != null) {
+        else if ((param.equals("E") || param.equals("east")) && currRoom.getEast() != null) {
             
             // Change's player's current room
             state.moveRoom(state.getMap().get(currRoom.getEast()));
@@ -96,7 +96,7 @@ public class GameLogic {
         }
 
         // If player moves west and next room exists, change room
-        else if ((param.toUpperCase().contains("W") || param.toLowerCase().contains("west")) && currRoom.getWest() != null) {
+        else if ((param.equals("W") || param.equals("west")) && currRoom.getWest() != null) {
             
             // Change's player's current room
             state.moveRoom(state.getMap().get(currRoom.getWest()));
