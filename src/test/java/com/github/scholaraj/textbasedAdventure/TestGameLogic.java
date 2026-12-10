@@ -221,7 +221,7 @@ public class TestGameLogic {
                         initialize();
 
                         String diaryResult = GameLogic.playerUse("Diary", state);
-                        String expected = "\n" + "The diary is locked!" + "\n";
+                        String expected = "\n" + "You do not have this item!" + "\n";
 
                         assertTrue(diaryResult.equals(expected));
 
