@@ -64,7 +64,7 @@ history of different kingdoms. A golden book is slightly loose from the rest, as
 had recently read it. Atop the bookshelf are a collection of vials, one of which is filled
 with a strange green liquid.
 Adjacent_Rooms: S- 1st_Floor
-Environment: Bookshelf, Gold_Book, Blank_Frame
+Environment: Bookshelf, Gold_Book, Blank_Canvas
 Inventory: Octagonal_Key, Green_Vial, Torch
 End
 

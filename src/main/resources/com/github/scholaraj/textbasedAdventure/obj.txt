@@ -30,7 +30,15 @@ not seem wise to cross.
 End
 
 Castle
+The castle before you is large and imposing. You can see a rough,
+purple texture to the bricks laid in its walls. The roof is patterned
+with crystal rails white as diamonds. The building seems uncanny,
+as if the castle itself is a living, breathing thing.
+End
 
+Lake
+You can see a clear blue lake further up ahead. Fish are paddling
+in the waters.
 
 Chest
 There is a corner of a wooden box visible. You would have to dig it
