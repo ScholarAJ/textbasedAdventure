@@ -28,6 +28,11 @@ public class Obj {
         return objDesc;
     }
 
+    // Setter for objDesc
+    public void setDesc(String updatedDesc) {
+        this.objDesc = updatedDesc;
+    }
+
     // Getter for objType
     public String getType() {
         return objType;

@@ -1,6 +1,6 @@
 package com.github.scholaraj.textbasedAdventure.core.logic.data;
 
-import java.util.ArrayList;
+import java.util.HashMap;
 
 // Class representing player object
 public class Player {
@@ -10,10 +10,10 @@ public class Player {
     // Last room player was in
     private Room lastRoom;
     // Player's inventory 
-    private ArrayList<Item> playerInv;
+    private HashMap<String, Item> playerInv;
 
     // Constructor for player with specified inventory
-    public Player(String name, ArrayList<Item> inventory, Room startRoom) {
+    public Player(String name, HashMap<String, Item> inventory, Room startRoom) {
 
         playerName = name;
         playerInv = inventory;
@@ -25,7 +25,11 @@ public class Player {
     public Player(String name, Room startRoom) {
 
         playerName = name;
-        playerInv = new ArrayList<Item>();
+        playerInv = new HashMap<String, Item>();
+
+        // Add dagger to player's initial inventory
+        playerInv.put("Dagger", new Item("Dagger", "A jeweled dagger you found on your person. Freshly sharpened."));
+        
         lastRoom = startRoom;
 
     }
@@ -47,11 +51,11 @@ public class Player {
 
     /* Getter for playerInv 
     Returns copy of ArrayList */
-    public ArrayList<Item> getInv() {
+    public HashMap<String, Item> getInv() {
 
-        ArrayList<Item> copyInv = new ArrayList<Item>();
+        HashMap<String, Item> copyInv = new HashMap<String, Item>();
 
-        copyInv.addAll(playerInv);
+        copyInv.putAll(playerInv);
 
         return copyInv;
 
@@ -59,27 +63,12 @@ public class Player {
 
     // Method to add item to playerInv
     public void addItem(Item item) {
-        playerInv.add(item);
+        playerInv.put(item.getName(), item);
     }
 
     // Method to remove item from playerInv
     public Item removeItem(String itemName) {
-        
-        Item removedItem = null;
-
-        for (int i = 0; i < playerInv.size(); i++) {
-
-            Item currItem = playerInv.get(i);
-
-            if (currItem.getName() == itemName) {
-                playerInv.remove(i);
-                removedItem = currItem;
-            }
-
-        }
-
-        return removedItem;
-
+        return playerInv.remove(itemName);
     }
 
 }

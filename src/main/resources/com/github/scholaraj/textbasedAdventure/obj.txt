@@ -17,6 +17,29 @@ is entirely flat. Flipping it over, you find a small golden key inside.
 Type: BG_Entity
 End
 
+Moat
+The castle moat is completely emptied of water, yet you can still see
+vines and moss covering the bottom.
+Type: BG_Entity
+End
+
+Bridge
+When you examine the bridge, you notice the structure is loose and
+unstable. Combined with its overall weathered appearance, it does
+not seem wise to cross.
+End
+
+Castle
+The castle before you is large and imposing. You can see a rough,
+purple texture to the bricks laid in its walls. The roof is patterned
+with crystal rails white as diamonds. The building seems uncanny,
+as if the castle itself is a living, breathing thing.
+End
+
+Lake
+You can see a clear blue lake further up ahead. Fish are paddling
+in the waters.
+
 Chest
 There is a corner of a wooden box visible. You would have to dig it
 out from the sand to inspect it closer.
@@ -71,7 +94,7 @@ that there is a piece of parchment inserted in the cover.
 Type: BG_Entity
 End
 
-Blank_Frame
+Blank_Canvas
 You can see a white canvas behind the frame with a small lump in it.
 You could probably cut into it with something sharp.
 Type: BG_Entity
@@ -90,7 +113,7 @@ the floor.
 Type: BG_Entity
 End
 
-Wall_Mount
+Mount
 A mount supported by the room's southern wall. You can see a shield
 attached.
 Type: BG_Entity
@@ -128,25 +151,25 @@ This mirror is to the right on the east wall.
 Type: BG_Entity
 End
 
-Earth_Sculpt
+Earth_Sculpture
 An emerald-green sculpture of a rock formation. There is
 a gem-shaped slot at the base of its pedestal.
 Type: BG_Entity
 End
 
-Fire_Sculpt
+Fire_Sculpture
 A crimson sculpture of a roaring flame. There is a
 gem-shaped slot at the base of its pedestal.
 Type: BG_Entity
 End
 
-Wind_Sculpt
+Wind_Sculpture
 A cyan sculpture of a cloud. There is a gem-shaped
 slot at the base of its pedestal.
 Type: BG_Entity
 End
 
-Water_Sculpt
+Water_Sculpture
 A deep blue sculpture of a crashing wave. There is a
 gem-shaped slot at the base of its pedestal.
 Type: BG_Entity

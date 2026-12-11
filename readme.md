@@ -17,3 +17,5 @@ TBD
 [Java Read Files](https://www.w3schools.com/java/java_files_read.asp)
 [Java BufferedReader](https://www.w3schools.com/java/java_bufferedreader.asp)
 [Java Short Hand If...Else (Ternary Operator)](https://www.w3schools.com/java/java_conditions_shorthand.asp)
+[HashMap in Java](https://www.geeksforgeeks.org/java/java-util-hashmap-in-java-with-examples/)
+[Regular Expressions in Java](https://www.geeksforgeeks.org/java/regular-expressions-in-java/)

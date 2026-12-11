@@ -1,12 +1,10 @@
-package com.github.scholaraj.textbasedAdventure.core.logic;
+package com.github.scholaraj.textbasedAdventure.core.logic.state;
 
 import com.github.scholaraj.textbasedAdventure.core.logic.data.*;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-
-import java.util.ArrayList;
 import java.util.HashMap;
 
 /* NOTE: When pulling data from a file, be extra cautious of trailing whitespace! 
@@ -17,7 +15,7 @@ public class ReadData {
 
     // Method to read room data
 
-    public static HashMap<String, Room> readLvData(ArrayList<Item> itemList, ArrayList<Obj> objList) {
+    public static HashMap<String, Room> readLvData(HashMap<String, Item> itemList, HashMap<String, Obj> objList) {
 
         try (BufferedReader roomReader = new BufferedReader(new FileReader("src/main/resources/com/github/scholaraj/textbasedAdventure/rooms.txt"))) {
             
@@ -122,9 +120,7 @@ public class ReadData {
                     if (itemNames != null) {
 
                         for (String name : itemNames) {
-                            for (Item item : itemList) {
-                                if (item.getName().equals(name)) room.addRoomItem(item);
-                            }
+                           if (itemList.get(name) != null) room.addRoomItem(itemList.get(name));
                         }
 
                     }
@@ -133,9 +129,7 @@ public class ReadData {
                     if (objNames != null) {
 
                         for (String name : objNames) {
-                            for (Obj obj : objList) {
-                                if (obj.getName().equals(name)) room.addRoomObj(obj);
-                            }
+                            if (objList.get(name) != null) room.addRoomObj(objList.get(name));
                         }
 
                     }
@@ -176,13 +170,13 @@ public class ReadData {
     }
 
     // Method to read item data
-    public static ArrayList<Item> readItems() {
+    public static HashMap<String, Item> readItems() {
 
         // Try with resources block
         try (BufferedReader itemReader = new BufferedReader(new FileReader("src/main/resources/com/github/scholaraj/textbasedAdventure/items.txt"))) {
 
             // Initializes Item ArrayList
-            ArrayList<Item> itemList = new ArrayList<Item>();
+            HashMap<String, Item> itemList = new HashMap<String, Item>();
 
             // Initializes itemDesc with empty String
             String itemDesc = "";
@@ -226,7 +220,7 @@ public class ReadData {
                     Item item = new Item(itemName, itemDesc);
 
                     // Add new item to ArrayList
-                    itemList.add(item);
+                    itemList.put(item.getName(), item);
 
                     // Clear itemDesc for next loop
                     itemDesc = "";
@@ -257,13 +251,13 @@ public class ReadData {
     }
 
     // Method to read entity data
-    public static ArrayList<Obj> readObjs() {
+    public static HashMap<String, Obj> readObjs() {
 
         // Try with resources block
         try (BufferedReader objReader = new BufferedReader(new FileReader("src/main/resources/com/github/scholaraj/textbasedAdventure/obj.txt"))) {
 
             // Initializes Obj ArrayList
-            ArrayList<Obj> objList = new ArrayList<Obj>();
+            HashMap<String, Obj> objList = new HashMap<String, Obj>();
 
             // Initializes objName with empty String
             String objName = ""; 
@@ -320,7 +314,7 @@ public class ReadData {
                     Obj obj = new Obj(objName, objDesc, objType);
 
                     // Add new entity to ArrayList
-                    objList.add(obj);
+                    objList.put(obj.getName(), obj);
 
                     // Clear objDesc for next loop
                     objDesc = "";
