@@ -1,12 +1,13 @@
 package com.github.scholaraj.textbasedAdventure;
 
+import java.io.ByteArrayInputStream;
 import java.util.HashMap;
+import java.util.Scanner;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.github.scholaraj.textbasedAdventure.core.logic.data.*;
@@ -195,15 +196,23 @@ public class TestGameLogic {
 
                         assertTrue(diaryResult.equals(expected));
 
-                    }/*,
+                    },
                     () -> {
+
+                        // Create Scanner with simulated input
+                        String userParam = "Diary";
+                        Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
+
+                        // Set state so player has key 1
+                        state.obtainItem("Key_1");
+                        GameLogic.playerUse("Key_1", userInput, state);
                         
                         String sbResult = GameLogic.playerUse("Spellbook", state);
                         String expected = "\n" + "Within the book, you can make out one spell of interest: \"Light as a feather.\"" + "\n";
                         
                         assertTrue(sbResult.equals(expected));
 
-                    }*/
+                    }
                 );
 
                 assertAll("Invalid use commands", 
@@ -217,13 +226,23 @@ public class TestGameLogic {
                     }, 
                     () -> {
 
-                        // Reset state so player has no diary
+                        // Reset state so player has no items
                         initialize();
 
+                        // Using Diary before player obtains it
                         String diaryResult = GameLogic.playerUse("Diary", state);
                         String expected = "\n" + "You do not have this item!" + "\n";
 
                         assertTrue(diaryResult.equals(expected));
+
+                    },
+                    () -> {
+                        
+                        // Using Spellbook before player obtains it
+                        String sbResult = GameLogic.playerUse("Spellbook", state);
+                        String expected = "\n" + "You do not have this item!" + "\n";
+                        
+                        assertTrue(sbResult.equals(expected));
 
                     }
                 );

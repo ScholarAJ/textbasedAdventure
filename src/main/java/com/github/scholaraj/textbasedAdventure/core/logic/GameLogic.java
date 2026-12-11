@@ -1,12 +1,15 @@
 package com.github.scholaraj.textbasedAdventure.core.logic;
 
 import java.util.HashMap;
+import java.util.Scanner;
 
+import com.github.scholaraj.textbasedAdventure.App;
 import com.github.scholaraj.textbasedAdventure.core.logic.data.Item;
 import com.github.scholaraj.textbasedAdventure.core.logic.data.Obj;
 import com.github.scholaraj.textbasedAdventure.core.logic.data.Player;
 import com.github.scholaraj.textbasedAdventure.core.logic.data.Room;
 import com.github.scholaraj.textbasedAdventure.core.logic.state.GameState;
+import com.github.scholaraj.textbasedAdventure.core.logic.state.ReadData;
 
 public class GameLogic {
 
@@ -18,9 +21,20 @@ public class GameLogic {
         HashMap<String, Item> itemList = currRoom.getRoomInv(); 
 
         String result;
+
+        // If player looks at stone, print stone's description and give player key 1
+        if (param.equals("Key_1") && (objList.containsKey(param))) {
+            result = "\n" + objList.get(param).getDesc() + "\n" + "You now have the " + param + "!" + "\n";
+            state.obtainItem("Key_1");
+        }
+
+        // Else if player looks at existing entity, print entity's description
+        else if ((objList.containsKey(param))) {
+            result = "\n" + objList.get(param).getDesc() + "\n";
+        }
         
-        // If player looks at existing entity, print entity's description
-        if ((objList.containsKey(param))) {
+        // Else if player looks at existing entity, print entity's description
+        else if ((objList.containsKey(param))) {
             result = "\n" + objList.get(param).getDesc() + "\n";
         }
 
@@ -80,7 +94,7 @@ public class GameLogic {
             result = "\n" + currRoom.getRoomDesc() + "\n";
         }
 
-        // If player moves south and next room exists, change room
+        // Else if player moves south and next room exists, change room
         else if ((param.equals("S") || param.equals("south")) && currRoom.getSouth() != null) {
             
             // Change's player's current room
@@ -92,7 +106,7 @@ public class GameLogic {
             result = "\n" + currRoom.getRoomDesc() + "\n";
         }
 
-        // If player moves east and next room exists, change room
+        // Else if player moves east and next room exists, change room
         else if ((param.equals("E") || param.equals("east")) && currRoom.getEast() != null) {
             
             // Change's player's current room
@@ -104,7 +118,7 @@ public class GameLogic {
             result = "\n" + currRoom.getRoomDesc() + "\n";
         }
 
-        // If player moves west and next room exists, change room
+        // Else if player moves west and next room exists, change room
         else if ((param.equals("W") || param.equals("west")) && currRoom.getWest() != null) {
             
             // Change's player's current room
@@ -125,24 +139,102 @@ public class GameLogic {
 
     }
 
+    // Version of use without target
     public static String playerUse(String param, GameState state) {
 
         Player player = state.getCurrPlayer();
 
-        String result;
+        // Default message if no branch is entered
+        String result = "\n" + "You do not have this item!" + "\n";
 
-        // If player uses diary and it exists, print following message
+        // If player uses diary and item exists, print following message
         if (param.equals("Diary") && player.getInv().containsKey(param)) {
             result = "\n" + "The diary is locked!" + "\n";
         }
 
-        // If player uses diary and it exists, print following message
+        // Else if player uses spellbook and item exists, print following message
         else if (param.equals("Spellbook") && player.getInv().containsKey(param)) {
             result = "\n" + "Within the book, you can make out one spell of interest: \"Light as a feather.\"" + "\n";
         }
 
-        else {
-            result = "\n" + "You do not have this item!" + "\n";
+        // Else if player uses torch and item exists, print following message
+
+        return result;
+
+    }
+
+    // Version of use with target
+    public static String playerUse(String param, Scanner scnr, GameState state) {
+
+        Player player = state.getCurrPlayer();
+        Room currRoom = player.getLastRoom();
+
+        // Default message if no branch is entered
+        String result = "\n" + "You do not have this item!" + "\n";
+
+        // If player uses dagger and item exists, continue
+        if (param.equals("Dagger") && player.getInv().containsKey(param)) {
+
+            // Ask player for target
+            System.out.println("\n" + "What target do you wish to use this on?" + "\n");
+            System.out.print(player.getName() + " > ");
+
+            // Get user's response
+            String userInput = scnr.nextLine();
+            userInput = userInput.trim();
+            userInput = App.formatParam(userInput);
+
+            // If player uses dagger on themselves, print warning message
+            if (userInput.equals("Self")) {
+                result = "\n" + "This course of action would be counterproductive." + "\n";
+            }
+
+            // Else if player uses dagger on troll, print death message
+            else if (userInput.equals("Troll") && currRoom.getRoomEnv().containsKey("Troll")) {
+                result = "\n" + "As you prepare to attack the troll, its eyes snap open suddenly! It grabs your arm and crushes your wrist painfully!"
+                + "You barely have the chance to process what has happened before it smashes your head with its club!!" + "\n" + "You have died!" + 
+                "\n" + currRoom.getRoomDesc() + "\n";
+            }
+
+            // Else if no valid target exists, notify player
+            else if (!currRoom.getRoomEnv().containsKey(userInput)) {
+                result = "\n" + "There is no such target in the immediate vicinity." + "\n";
+            }
+
+        }
+
+        if (param.equals("Key_1") && player.getInv().containsKey(param)) {
+
+            // Ask player for target
+            System.out.println("\n" + "What target do you wish to use this on?" + "\n");
+            System.out.print(player.getName() + " > ");
+
+            // Get user's response
+            String userInput = scnr.nextLine();
+            userInput = userInput.trim();
+            userInput = App.formatParam(userInput);
+
+            // If player uses key on diary, print success message
+            if (userInput.equals("Diary")) {
+
+                result = "\n" + "The key unlocks the diary with a click! It appears what you have found is actually a spellbook!" + "\n";
+
+                // After player unlocks diary, replace diary item with spellbook
+                currRoom.removeRoomItem("Diary");
+                HashMap<String, Item> loadedItems = ReadData.readItems();
+                player.addItem(loadedItems.get("Spellbook"));
+            }
+
+            // Else if player uses key on object without lock, print failure message
+            else if (player.getInv().containsKey(userInput) || currRoom.getRoomEnv().containsKey(userInput)) {
+                result = "\n" + "It won't open!" + "\n";
+            }
+
+            // Otherwise, if no valid target exists, notify player
+            else {
+                result = "\n" + "There is no such target in the immediate vicinity." + "\n";
+            }
+
         }
 
         return result;

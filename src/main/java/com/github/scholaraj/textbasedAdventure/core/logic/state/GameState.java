@@ -35,6 +35,10 @@ public class GameState {
 
     }
 
+    public void discardItem(String item) {
+        currPlayer.removeItem(item);
+    }
+
     public void updateObj(String entityName, String updatedDesc) {
 
         HashMap<String, Obj> roomEnv = currPlayer.getLastRoom().getRoomEnv();

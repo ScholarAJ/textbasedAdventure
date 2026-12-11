@@ -45,30 +45,35 @@ public class App {
 
             if (validateInput(userInput)) {
                 
+                // Response to player's look command
                 if (userInput.toLowerCase().contains("look")) {
                     String param = userInput.toLowerCase().replace("look ", "");
                     param = formatParam(param);
                     System.out.println(GameLogic.playerLook(param, state));
                 }
 
+                // Response to player's look at command
                 else if (userInput.toLowerCase().contains("look at")) {
                     String param = userInput.toLowerCase().replace("look at ", "");
                     param = formatParam(param);
                     System.out.println(GameLogic.playerLook(param, state));
                 }
 
+                // Response to player's take command
                 else if (userInput.toLowerCase().contains("take")) { 
                     String param = userInput.toLowerCase().replace("take ", "");
                     param = formatParam(param);
                     System.out.println(GameLogic.playerTake(param, state));
                 }
 
+                // Response to player's move command
                 else if (userInput.toLowerCase().contains("move")) {
                     String param = userInput.toLowerCase().replace("look at ", "");
                     param = formatParam(param);
                     System.out.println(GameLogic.playerMove(param, state));
                 }
 
+                // Response to player's use command
                 else if (userInput.toLowerCase().contains("use")) {
                     String param = userInput.toLowerCase().replace("use ", "");
                     param = formatParam(param);
@@ -77,6 +82,7 @@ public class App {
 
             }
 
+            // Retrieve user's next command
             System.out.print(currPlayer.getName() + " > ");
             userInput = scnr.nextLine();
             userInput = userInput.trim();
