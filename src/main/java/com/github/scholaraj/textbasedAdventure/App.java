@@ -45,16 +45,16 @@ public class App {
 
             if (validateInput(userInput)) {
                 
-                // Response to player's look command
-                if (userInput.toLowerCase().contains("look")) {
-                    String param = userInput.toLowerCase().replace("look ", "");
+                // Response to player's look at command
+                if (userInput.toLowerCase().contains("look at")) {
+                    String param = userInput.toLowerCase().replace("look at ", "");
                     param = formatParam(param);
                     System.out.println(GameLogic.playerLook(param, state));
                 }
 
-                // Response to player's look at command
-                else if (userInput.toLowerCase().contains("look at")) {
-                    String param = userInput.toLowerCase().replace("look at ", "");
+                // Response to player's look command
+                else if (userInput.toLowerCase().contains("look")) {
+                    String param = userInput.toLowerCase().replace("look ", "");
                     param = formatParam(param);
                     System.out.println(GameLogic.playerLook(param, state));
                 }
@@ -68,18 +68,34 @@ public class App {
 
                 // Response to player's move command
                 else if (userInput.toLowerCase().contains("move")) {
-                    String param = userInput.toLowerCase().replace("look at ", "");
+                    String param = userInput.toLowerCase().replace("move ", "");
                     param = formatParam(param);
                     System.out.println(GameLogic.playerMove(param, state));
                 }
 
                 // Response to player's use command
                 else if (userInput.toLowerCase().contains("use")) {
+
                     String param = userInput.toLowerCase().replace("use ", "");
                     param = formatParam(param);
-                    System.out.println(GameLogic.playerUse(param, state));
+
+                    // If player uses item for which target is not required, invoke playerUse(param, state)
+                    if (param.equals("Diary") || param.equals("Spellbook") || param.equals("Torch")) {
+                        System.out.println(GameLogic.playerUse(param, state));
+                    }
+
+                    // Otherwise, invoke playerUse(param, scnr, state)
+                    else {
+                        System.out.println(GameLogic.playerUse(param, scnr, state));
+                    }
+
                 }
 
+            }
+
+            // Response to player's invalid command
+            else {
+                System.out.println("\n" + "Invalid command." + "\n");
             }
 
             // Retrieve user's next command
@@ -148,43 +164,43 @@ public class App {
                     param = param.replace(" ", "_");
 
                     // If param is all lowercase, capitalize both words 
-                    if (param.matches("\\[a-z]+_[a-z]+")) {
+                    if (param.matches("[a-z]+_[a-z]+")) {
 
                         int firstLetter = 0;
                         int secondLetter = param.indexOf("_") + 1;
 
                         // Create capitalized version of first word
-                        String capitalized = param.substring(firstLetter, param.indexOf("_"));
-                        capitalized.toUpperCase();
+                        String capitalized = param.substring(firstLetter, firstLetter + 1);
+                        capitalized = capitalized.toUpperCase();
 
                         // Replace first word with capitalized version
-                        param = param.replace(param.substring(firstLetter, param.indexOf("_")), capitalized);
+                        param = param.replace(param.substring(firstLetter, firstLetter + 1), capitalized);
 
                         // Create capitalized version of second word
-                        capitalized = param.substring(secondLetter);
-                        capitalized.toUpperCase();
+                        capitalized = param.substring(secondLetter, secondLetter + 1);
+                        capitalized = capitalized.toUpperCase();
 
                         // Replace second word with capitalized version
-                        param = param.replace(param.substring(secondLetter), capitalized);
+                        param = param.replace(param.substring(secondLetter, secondLetter + 1), capitalized);
 
                     }
 
                     // If param is all uppercase, turn remaining letters of both words lowercase 
-                    else if (param.matches("\\[A-Z]+_[A-Z]+")) {
+                    else if (param.matches("[A-Z]+_[A-Z]+")) {
 
                         int firstLetter = 0;
                         int secondLetter = param.indexOf("_") + 1;
 
                         // Create capitalized version of first word
                         String lowercase = param.substring(firstLetter + 1, param.indexOf("_"));
-                        lowercase.toLowerCase();
+                        lowercase = lowercase.toLowerCase();
 
                         // Replace remaining letters first word with lowercase version
                         param = param.replace(param.substring(firstLetter + 1, param.indexOf("_")), lowercase);
 
                         // Create capitalized version of second word
                         lowercase = param.substring(secondLetter + 1);
-                        lowercase.toLowerCase();
+                        lowercase = lowercase.toLowerCase();
 
                         // Replace second word with capitalized version
                         param = param.replace(param.substring(secondLetter + 1), lowercase);
@@ -192,13 +208,13 @@ public class App {
                     }
 
                     // If param is uppercase with number, turn remaining letters of word lowercase 
-                    else if (param.matches("\\[A-Z]+_[0-9]+")) {
+                    else if (param.matches("[A-Z]+_[0-9]+")) {
 
                         int firstLetter = 0;
 
                         // Create capitalized version of word
                         String lowercase = param.substring(firstLetter + 1, param.indexOf("_"));
-                        lowercase.toLowerCase();
+                        lowercase = lowercase.toLowerCase();
 
                         // Replace remaining letters of word with lowercase version
                         param = param.replace(param.substring(firstLetter + 1, param.indexOf("_")), lowercase);
@@ -206,16 +222,16 @@ public class App {
                     }
 
                     // If param is lowercase with number, capitalize word 
-                    else if (param.matches("\\[a-z]+_[0-9]+")) {
+                    else if (param.matches("[a-z]+_[0-9]+")) {
 
                         int firstLetter = 0;
 
                         // Create capitalized version of word
-                        String capitalized = param.substring(firstLetter, param.indexOf("_"));
-                        capitalized.toUpperCase();
+                        String capitalized = param.substring(firstLetter, firstLetter + 1);
+                        capitalized = capitalized.toUpperCase();
 
                         // Replace word with capitalized version
-                        param = param.replace(param.substring(firstLetter, param.indexOf("_")), capitalized);
+                        param = param.replace(param.substring(firstLetter, firstLetter + 1), capitalized);
 
                     }
 
@@ -225,13 +241,13 @@ public class App {
                 else {
 
                     // If param is uppercase, turn remaining letters lowercase 
-                    if (param.matches("\\[A-Z]+")) {
+                    if (param.matches("[A-Z]+")) {
 
                         int firstLetter = 0;
 
                         // Create capitalized version of word
                         String lowercase = param.substring(firstLetter + 1);
-                        lowercase.toLowerCase();
+                        lowercase = lowercase.toLowerCase();
 
                         // Replace remaining letters of word with lowercase version
                         param = param.replace(param.substring(firstLetter + 1), lowercase);
@@ -239,16 +255,16 @@ public class App {
                     }
 
                     // If param is lowercase, capitalize
-                    else if (param.matches("\\[a-z]+")) {
+                    else if (param.matches("[a-z]+")) {
 
                         int firstLetter = 0;
 
                         // Create capitalized version of word
-                        String capitalized = param.substring(firstLetter);
-                        capitalized.toUpperCase();
+                        String capitalized = param.substring(firstLetter, firstLetter + 1);
+                        capitalized = capitalized.toUpperCase();
 
                         // Replace word with capitalized version
-                        param = param.replace(param.substring(firstLetter), capitalized);
+                        param = param.replace(param.substring(firstLetter, firstLetter + 1), capitalized);
 
                     }
 
