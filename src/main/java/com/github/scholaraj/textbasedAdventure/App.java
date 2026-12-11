@@ -26,85 +26,90 @@ public class App {
         String userInput = scnr.nextLine();
         userInput = userInput.trim();
 
-        Player currPlayer = new Player(userInput, gameMap.get("Forest"));
+        if (!userInput.equalsIgnoreCase("quit")) {
 
-        // Welcome message
-        System.out.println("\n" + "Welcome, " + currPlayer.getName() + "!");
+            Player currPlayer = new Player(userInput, gameMap.get("Forest"));
 
-        GameState state = new GameState(gameMap, currPlayer);
+            // Welcome message
+            System.out.println("\n" + "Welcome, " + currPlayer.getName() + "!");
 
-        // Print room's description
-        System.out.println("\n" + gameMap.get("Forest").getRoomDesc() + "\n");
+            GameState state = new GameState(gameMap, currPlayer);
 
-        System.out.print(currPlayer.getName() + " > ");
-        userInput = scnr.nextLine();
-        userInput = userInput.trim();
+            // Print room's description
+            System.out.println("\n" + gameMap.get("Forest").getRoomDesc() + "\n");
 
-        // Read user input while command is not quit
-        while (!userInput.equalsIgnoreCase("quit")) {
-
-            if (validateInput(userInput)) {
-                
-                // Response to player's look at command
-                if (userInput.toLowerCase().contains("look at")) {
-                    String param = userInput.toLowerCase().replace("look at ", "");
-                    param = formatParam(param);
-                    System.out.println(GameLogic.playerLook(param, state));
-                }
-
-                // Response to player's look command
-                else if (userInput.toLowerCase().contains("look")) {
-                    String param = userInput.toLowerCase().replace("look ", "");
-                    param = formatParam(param);
-                    System.out.println(GameLogic.playerLook(param, state));
-                }
-
-                // Response to player's take command
-                else if (userInput.toLowerCase().contains("take")) { 
-                    String param = userInput.toLowerCase().replace("take ", "");
-                    param = formatParam(param);
-                    System.out.println(GameLogic.playerTake(param, state));
-                }
-
-                // Response to player's move command
-                else if (userInput.toLowerCase().contains("move")) {
-                    String param = userInput.toLowerCase().replace("move ", "");
-                    param = formatParam(param);
-                    System.out.println(GameLogic.playerMove(param, state));
-                }
-
-                // Response to player's use command
-                else if (userInput.toLowerCase().contains("use")) {
-
-                    String param = userInput.toLowerCase().replace("use ", "");
-                    param = formatParam(param);
-
-                    // If player uses item for which target is not required, invoke playerUse(param, state)
-                    if (param.equals("Diary") || param.equals("Spellbook") || param.equals("Torch")) {
-                        System.out.println(GameLogic.playerUse(param, state));
-                    }
-
-                    // Otherwise, invoke playerUse(param, scnr, state)
-                    else {
-                        System.out.println(GameLogic.playerUse(param, scnr, state));
-                    }
-
-                }
-
-            }
-
-            // Response to player's invalid command
-            else {
-                System.out.println("\n" + "Invalid command." + "\n");
-            }
-
-            // Retrieve user's next command
             System.out.print(currPlayer.getName() + " > ");
             userInput = scnr.nextLine();
             userInput = userInput.trim();
 
+            // Read user input while command is not quit
+            while (!userInput.equalsIgnoreCase("quit")) {
+
+                if (validateInput(userInput)) {
+                    
+                    // Response to player's look at command
+                    if (userInput.toLowerCase().contains("look at")) {
+                        String param = userInput.toLowerCase().replace("look at ", "");
+                        param = formatParam(param);
+                        System.out.println(GameLogic.playerLook(param, state));
+                    }
+
+                    // Response to player's look command
+                    else if (userInput.toLowerCase().contains("look")) {
+                        String param = userInput.toLowerCase().replace("look ", "");
+                        param = formatParam(param);
+                        System.out.println(GameLogic.playerLook(param, state));
+                    }
+
+                    // Response to player's take command
+                    else if (userInput.toLowerCase().contains("take")) { 
+                        String param = userInput.toLowerCase().replace("take ", "");
+                        param = formatParam(param);
+                        System.out.println(GameLogic.playerTake(param, state));
+                    }
+
+                    // Response to player's move command
+                    else if (userInput.toLowerCase().contains("move")) {
+                        String param = userInput.toLowerCase().replace("move ", "");
+                        param = formatParam(param);
+                        System.out.println(GameLogic.playerMove(param, state));
+                    }
+
+                    // Response to player's use command
+                    else if (userInput.toLowerCase().contains("use")) {
+
+                        String param = userInput.toLowerCase().replace("use ", "");
+                        param = formatParam(param);
+
+                        // If player uses item for which target is not required, invoke playerUse(param, state)
+                        if (param.equals("Diary") || param.equals("Spellbook") || param.equals("Torch")) {
+                            System.out.println(GameLogic.playerUse(param, state));
+                        }
+
+                        // Otherwise, invoke playerUse(param, scnr, state)
+                        else {
+                            System.out.println(GameLogic.playerUse(param, scnr, state));
+                        }
+
+                    }
+
+                }
+
+                // Response to player's invalid command
+                else {
+                    System.out.println("\n" + "Invalid command." + "\n");
+                }
+
+                // Retrieve user's next command
+                System.out.print(currPlayer.getName() + " > ");
+                userInput = scnr.nextLine();
+                userInput = userInput.trim();
+
+            }
+
         }
 
+        // Important to close Scanner to avoid resource leak
         scnr.close();
 
     }
@@ -156,7 +161,7 @@ public class App {
                 param = param.toLowerCase();
             }
 
-            else if (param.length() > 1) {
+            else if (!param.equals("north") && !param.equals("south") && !param.equals("east") && !param.equals("west")) {
 
                 // If param contains whitespace, replace with underscores
                 if (param.contains(" ")) {

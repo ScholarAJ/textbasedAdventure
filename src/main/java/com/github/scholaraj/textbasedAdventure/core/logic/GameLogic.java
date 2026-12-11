@@ -23,8 +23,8 @@ public class GameLogic {
         String result;
 
         // If player looks at stone, print stone's description and give player key 1
-        if (param.equals("Key_1") && (objList.containsKey(param))) {
-            result = "\n" + objList.get(param).getDesc() + "\n" + "You now have the " + param + "!" + "\n";
+        if (param.equals("Stone") && (objList.containsKey(param))) {
+            result = "\n" + objList.get(param).getDesc() + "\n" + "You now have the " + "Key_1" + "!" + "\n";
             state.obtainItem("Key_1");
         }
 
@@ -45,7 +45,7 @@ public class GameLogic {
 
         // Else if player looks at item in inventory, print item's description
         else if ((player.getInv().containsKey(param))) {
-            result = "\n" + itemList.get(param).getDesc() + "\n";
+            result = "\n" + player.getInv().get(param).getDesc() + "\n";
         }
 
         // Otherwise, if no valid entity exists, notify player
@@ -197,8 +197,8 @@ public class GameLogic {
             // Else if player uses dagger on troll, print death message
             else if (userInput.equals("Troll") && currRoom.getRoomEnv().containsKey("Troll")) {
                 result = "\n" + "As you prepare to attack the troll, its eyes snap open suddenly! It grabs your arm and crushes your wrist painfully!"
-                + "You barely have the chance to process what has happened before it smashes your head with its club!!" + "\n" + "You have died!" + 
-                "\n" + currRoom.getRoomDesc() + "\n";
+                + " You barely have the chance to process what has happened before it smashes your head with its club!!" + "\n" + "\n" + "You have died!" + 
+                "\n" + "\n" + currRoom.getRoomDesc() + "\n";
             }
 
             // Else if no valid target exists, notify player

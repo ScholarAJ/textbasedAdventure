@@ -17,6 +17,21 @@ is entirely flat. Flipping it over, you find a small golden key inside.
 Type: BG_Entity
 End
 
+Moat
+The castle moat is completely emptied of water, yet you can still see
+vines and moss covering the bottom.
+Type: BG_Entity
+End
+
+Bridge
+When you examine the bridge, you notice the structure is loose and
+unstable. Combined with its overall weathered appearance, it does
+not seem wise to cross.
+End
+
+Castle
+
+
 Chest
 There is a corner of a wooden box visible. You would have to dig it
 out from the sand to inspect it closer.

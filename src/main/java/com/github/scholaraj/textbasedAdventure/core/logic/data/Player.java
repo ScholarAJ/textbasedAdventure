@@ -26,6 +26,10 @@ public class Player {
 
         playerName = name;
         playerInv = new HashMap<String, Item>();
+
+        // Add dagger to player's initial inventory
+        playerInv.put("Dagger", new Item("Dagger", "A jeweled dagger you found on your person. Freshly sharpened."));
+        
         lastRoom = startRoom;
 
     }
