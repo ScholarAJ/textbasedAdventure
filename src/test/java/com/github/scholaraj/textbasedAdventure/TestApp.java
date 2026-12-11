@@ -192,4 +192,9 @@ public class TestApp {
 
     }
 
+    @Test
+    void testMain() {
+
+    }
+
 }
