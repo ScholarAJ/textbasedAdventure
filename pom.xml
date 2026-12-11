@@ -6,7 +6,7 @@
 
     <groupId>com.github.scholaraj.textbasedAdventure</groupId>
     <artifactId>textbasedAdventure</artifactId>
-    <version>0.8.0</version>
+    <version>0.8.5-Prerelease</version>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
