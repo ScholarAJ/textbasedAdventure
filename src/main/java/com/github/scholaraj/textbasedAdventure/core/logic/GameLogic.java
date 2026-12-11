@@ -38,8 +38,13 @@ public class GameLogic {
             result = "\n" + objList.get(param).getDesc() + "\n";
         }
 
-        // Else if player looks at item, print item's description
+        // Else if player looks at item in room, print item's description
         else if ((itemList.containsKey(param))) {
+            result = "\n" + itemList.get(param).getDesc() + "\n";
+        }
+
+        // Else if player looks at item in inventory, print item's description
+        else if ((player.getInv().containsKey(param))) {
             result = "\n" + itemList.get(param).getDesc() + "\n";
         }
 

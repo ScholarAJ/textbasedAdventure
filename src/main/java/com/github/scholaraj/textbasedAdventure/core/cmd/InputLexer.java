@@ -136,14 +136,14 @@ public class InputLexer {
         else if (cmdToken == Token.MOVE) {
 
             // If lexeme is "N", "S", "E", or "W" assign token with value of DIRECTION
-            if (lexeme.toUpperCase().equals("N") || lexeme.equals("S") || lexeme.equals("E") || lexeme.equals("W")) {
+            if (lexeme.toUpperCase().equals("N") || lexeme.toUpperCase().equals("S") || lexeme.toUpperCase().equals("E") || lexeme.toUpperCase().equals("W")) {
 
                 token = Token.DIRECTION;
 
             }
 
             // Otherwise, if lexeme is "north", "south", "east", or "west", assign token with value of DIRECTION
-            else if (lexeme.toLowerCase().equals("north") || lexeme.equals("south") || lexeme.equals("east") || lexeme.equals("west")) {
+            else if (lexeme.toLowerCase().equals("north") || lexeme.toLowerCase().equals("south") || lexeme.toLowerCase().equals("east") || lexeme.toLowerCase().equals("west")) {
 
                 token = Token.DIRECTION;
 
