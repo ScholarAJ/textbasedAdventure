@@ -10,7 +10,8 @@ End
 
 Spellbook
 A mysterious book you found in the forest, revealed
-to contain a wizard's spells and incantations.
+to contain a wizard's spells and incantations. Within the book,
+you can make out one spell of interest: "Light as a feather."
 End
 
 Key_1

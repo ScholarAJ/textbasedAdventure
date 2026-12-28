@@ -41,7 +41,7 @@ public class TestGameLogic {
                 String treeResult = GameLogic.playerLook("Tree", state);
 
                 String trollExpected = "\n" + objList.get("Troll").getDesc() + "\n"; 
-                String stoneExpected = "\n" + objList.get("Stone").getDesc() + "\n";
+                String stoneExpected = "\n" + objList.get("Stone").getDesc() + "\n" + "You now have the Key_1" + "!" + "\n";
                 String treeExpected = "\n" + objList.get("Tree").getDesc() + "\n";
 
                 assertTrue(trollResult.equals(trollExpected));
@@ -207,8 +207,9 @@ public class TestGameLogic {
                         state.obtainItem("Key_1");
                         GameLogic.playerUse("Key_1", userInput, state);
                         
-                        String sbResult = GameLogic.playerUse("Spellbook", state);
-                        String expected = "\n" + "Within the book, you can make out one spell of interest: \"Light as a feather.\"" + "\n";
+                        // Look at new spellbook item
+                        String sbResult = GameLogic.playerLook("Spellbook", state);
+                        String expected = "\n" + itemList.get("Spellbook").getDesc() + "\n";
                         
                         assertTrue(sbResult.equals(expected));
 

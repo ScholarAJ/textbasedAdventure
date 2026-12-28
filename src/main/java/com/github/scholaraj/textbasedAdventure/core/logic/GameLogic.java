@@ -24,7 +24,7 @@ public class GameLogic {
 
         // If player looks at stone, print stone's description and give player key 1
         if (param.equals("Stone") && (objList.containsKey(param))) {
-            result = "\n" + objList.get(param).getDesc() + "\n" + "You now have the " + "Key_1" + "!" + "\n";
+            result = "\n" + objList.get(param).getDesc() + "\n" + "You now have the Key_1" + "!" + "\n";
             state.obtainItem("Key_1");
         }
 
@@ -157,12 +157,12 @@ public class GameLogic {
             result = "\n" + "The diary is locked!" + "\n";
         }
 
-        // Else if player uses spellbook and item exists, print following message
+        // Else if player uses spellbook outside of usable area, print following message
         else if (param.equals("Spellbook") && player.getInv().containsKey(param)) {
-            result = "\n" + "Within the book, you can make out one spell of interest: \"Light as a feather.\"" + "\n";
+            result = "\n" + "You see no need to cast a spell here." + "\n";
         }
 
-        // Else if player uses torch and item exists, print following message
+        // Else if player uses torch outside of usable area, print following message
 
         return result;
 
@@ -198,7 +198,7 @@ public class GameLogic {
             else if (userInput.equals("Troll") && currRoom.getRoomEnv().containsKey("Troll")) {
                 result = "\n" + "As you prepare to attack the troll, its eyes snap open suddenly! It grabs your arm and crushes your wrist painfully!"
                 + " You barely have the chance to process what has happened before it smashes your head with its club!!" + "\n" + "\n" + "You have died!" + 
-                "\n" + "\n" + currRoom.getRoomDesc() + "\n";
+                "\n";
             }
 
             // Else if no valid target exists, notify player
