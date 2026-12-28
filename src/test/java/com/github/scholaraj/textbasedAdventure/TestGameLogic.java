@@ -45,15 +45,46 @@ public class TestGameLogic {
                 String treeExpected = "\n" + objList.get("Tree").getDesc() + "\n";
 
                 assertTrue(trollResult.equals(trollExpected));
-
                 assertTrue(stoneResult.equals(stoneExpected));
-
                 assertTrue(treeResult.equals(treeExpected));
 
             }
         );
 
         assertAll("Invalid look commands in Forest", 
+            () -> {
+
+                String invalidResult = GameLogic.playerLook("Dummy", state);
+
+                assertTrue(invalidResult.equals("\n" + "You can't see anything like this in your surroundings." + "\n"));
+
+            }
+        );
+
+        state.moveRoom(gameMap.get("Courtyard"));
+
+        assertAll("Valid look commands in Courtyard", 
+            () -> {
+
+                String moatResult = GameLogic.playerLook("Moat", state);
+                String bridgeResult = GameLogic.playerLook("Bridge", state);
+                String castleResult = GameLogic.playerLook("Castle", state);;
+                String lakeResult = GameLogic.playerLook("Lake", state);
+
+                String moatExpected = "\n" + objList.get("Moat").getDesc() + "\n";
+                String bridgeExpected = "\n" + objList.get("Bridge").getDesc() + "\n";
+                String castleExpected = "\n" + objList.get("Castle").getDesc() + "\n";
+                String lakeExpected = "\n" + objList.get("Lake").getDesc() + "\n";
+
+                assertTrue(moatResult.equals(moatExpected));
+                assertTrue(bridgeResult.equals(bridgeExpected));
+                assertTrue(castleResult.equals(castleExpected));
+                assertTrue(lakeResult.equals(lakeExpected));
+
+            }
+        );
+
+        assertAll("Invalid look commands in Courtyard", 
             () -> {
 
                 String invalidResult = GameLogic.playerLook("Dummy", state);
@@ -199,21 +230,40 @@ public class TestGameLogic {
                     },
                     () -> {
 
-                        // Create Scanner with simulated input
-                        String userParam = "Diary";
-                        Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
+                        assertAll("Using Key_1 on Diary", 
+                            () -> {
 
-                        // Set state so player has key 1
-                        state.obtainItem("Key_1");
-                        GameLogic.playerUse("Key_1", userInput, state);
-                        
-                        // Look at new spellbook item
-                        String sbResult = GameLogic.playerLook("Spellbook", state);
-                        String expected = "\n" + itemList.get("Spellbook").getDesc() + "\n";
-                        
-                        assertTrue(sbResult.equals(expected));
+                                // Create Scanner with simulated input
+                                String userParam = "Diary";
+                                Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
+
+                                // Set state so player has key 1
+                                state.obtainItem("Key_1");
+
+                                // Verify result message is correct for key use 
+                                String keyResult = GameLogic.playerUse("Key_1", userInput, state);
+                                String keyExpected = "\n" + "The key unlocks the diary with a click! It appears what you have found is actually a spellbook!" + "\n";
+
+                                assertTrue(keyResult.equals(keyExpected));
+                                
+                                // Look at new spellbook item to confirm it exists
+                                String sbResult = GameLogic.playerLook("Spellbook", state);
+                                String sbExpected = "\n" + itemList.get("Spellbook").getDesc() + "\n";
+                                
+                                assertTrue(sbResult.equals(sbExpected));
+
+                            }
+                        );
 
                     }, 
+                    () -> {
+
+                        String sbResult = GameLogic.playerUse("Spellbook", state);
+                        String expected = "\n" + "You see no need to cast a spell here." + "\n";
+
+                        assertTrue(sbResult.equals(expected));
+
+                    },
                     () -> {
 
                         // Create Scanner with simulated input
@@ -264,7 +314,6 @@ public class TestGameLogic {
             }
         );
         
-
     }
 
 }

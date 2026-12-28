@@ -206,9 +206,15 @@ public class GameLogic {
                 result = "\n" + "There is no such target in the immediate vicinity." + "\n";
             }
 
+            // Otherwise, the dagger yields no effect
+            else {
+                result = "\n" + "The " + param + " has no effect." + "\n";
+            }
+
         }
 
-        if (param.equals("Key_1") && player.getInv().containsKey(param)) {
+        // Else if player uses key 1 and item exists, continue
+        else if (param.equals("Key_1") && player.getInv().containsKey(param)) {
 
             // Ask player for target
             System.out.println("\n" + "What target do you wish to use this on?" + "\n");
