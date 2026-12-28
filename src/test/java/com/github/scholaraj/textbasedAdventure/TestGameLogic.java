@@ -119,6 +119,18 @@ public class TestGameLogic {
             }
         );
 
+        state.moveRoom(gameMap.get("Courtyard"));
+
+        assertAll("Invalid take commands in Courtyard", 
+            () -> {
+
+                String invalidResult = GameLogic.playerTake("Dummy", state);
+
+                assertTrue(invalidResult.equals("\n" + "You can't take this." + "\n"));
+
+            }
+        );
+
     }
 
     @Test
