@@ -213,6 +213,19 @@ public class TestGameLogic {
                         
                         assertTrue(sbResult.equals(expected));
 
+                    }, 
+                    () -> {
+
+                        // Create Scanner with simulated input
+                        String userParam = "Troll";
+                        Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
+
+                        String daggerResult = GameLogic.playerUse("Dagger", userInput, state);
+                        String expected = "\n" + "As you prepare to attack the troll, its eyes snap open suddenly! It grabs your arm and crushes your wrist painfully!"
+                        + " You barely have the chance to process what has happened before it smashes your head with its club!!" + "\n" + "\n" + "You have died!" + "\n";
+
+                        assertTrue(daggerResult.equals(expected));
+
                     }
                 );
 
