@@ -281,7 +281,7 @@ public class TestGameLogic {
                 state.moveRoom(gameMap.get("Courtyard"));
 
                 String nResult = GameLogic.playerMove("W", state);
-                String expected = "\n" + gameMap.get("Forest").getRoomDesc() + "\n";
+                String expected = "\n" + "As soon as you attempt to cross the bridge, the fragile cobblestone crumbles from beneath your feet!" + "\n" + "\n" + "You have died!" + "\n";
 
                 assertTrue(nResult.equals(expected));
 
@@ -430,8 +430,8 @@ public class TestGameLogic {
                     () -> {
 
                         String sbResult = GameLogic.playerUse("Spellbook", state);
-                        String expected = "\n" + "You utter the words \"Light as a feather...\"" + " With a sudden woosh, you find youself flying! " + 
-                        "You float straight over the crumbling bridge and enter through the castle doors!" + "\n";
+                        String expected = "\n" + "You utter the words \"Light as a feather...\"" + " With a sudden woosh, you find yourself flying! " + 
+                        "You float straight over the crumbling bridge and enter through the castle doors!" + "\n" + gameMap.get("1st_Floor").getRoomDesc() + "\n";
                         
                         assertTrue(sbResult.equals(expected));
 

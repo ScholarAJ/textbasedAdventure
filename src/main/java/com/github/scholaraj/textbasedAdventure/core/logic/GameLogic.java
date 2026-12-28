@@ -87,8 +87,14 @@ public class GameLogic {
 
         String result;
 
-        // If player moves north and next room exists, change room
-        if ((param.equals("N") || param.equals("north")) && currRoom.getNorth() != null) {
+        // If player attempts to move west in Courtyard, print death message
+        if ((param.equals("W") || param.equals("west")) && currRoom.getRoomName().equals("Courtyard")) {
+            result = "\n" + "As soon as you attempt to cross the bridge, the fragile cobblestone crumbles from beneath your feet!" + 
+            "\n" + "\n" + "You have died!" + "\n";
+        }
+
+        // Else if player moves north and next room exists, change room
+        else if ((param.equals("N") || param.equals("north")) && currRoom.getNorth() != null) {
             
             // Change's player's current room
             state.moveRoom(state.getMap().get(currRoom.getNorth()));
@@ -135,12 +141,6 @@ public class GameLogic {
             result = "\n" + currRoom.getRoomDesc() + "\n";
         }
 
-        // Else if player attempts to move west in Courtyard, print death message
-        else if ((param.equals("W") || param.equals("west")) && currRoom.getRoomName().equals("Courtyard")) {
-            result = "\n" + "As soon as you attempt to cross the bridge, the fragile cobblestone crumbles from beneath your feet!" + 
-            "\n" + "\n" + "You have died!" + "\n";
-        }
-
         // Otherwise, if direction or room are invalid, notify player
         else {
             result = "\n" + "You can't move in this direction." + "\n";
@@ -167,7 +167,7 @@ public class GameLogic {
         // Else if player uses spellbook at castle bridge, print following message
         else if (param.equals("Spellbook") && player.getInv().containsKey(param) && currRoom.getRoomName().equals("Courtyard")) {
 
-            result = "\n" + "You utter the words \"Light as a feather...\"" + " With a sudden woosh, you find youself flying! " + 
+            result = "\n" + "You utter the words \"Light as a feather...\"" + " With a sudden woosh, you find yourself flying! " + 
             "You float straight over the crumbling bridge and enter through the castle doors!" + "\n";
 
             // Change's player's current room
