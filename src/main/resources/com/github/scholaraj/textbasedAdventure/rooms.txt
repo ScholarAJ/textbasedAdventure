@@ -6,7 +6,7 @@ in front of you lies a small diary with a lock on the cover. To the east is
 a large oak tree, whose roots protrude from under a small hill. Under this tree are
 a few small stones, but one of them looks oddly round. To the west is a sleeping troll,
 who snores ominously. Straight ahead to the north is a path through the trees, leading to
-a courtyard.
+a courtyard. You have no equipment on your person, save for your trusty jeweled dagger.
 Adjacent_Rooms: N- Courtyard
 Environment: Tree, Troll, Stone
 Inventory: Diary, Key_1
