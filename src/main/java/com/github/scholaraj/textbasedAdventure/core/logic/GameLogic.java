@@ -135,6 +135,12 @@ public class GameLogic {
             result = "\n" + currRoom.getRoomDesc() + "\n";
         }
 
+        // Else if player attempts to move west in Courtyard, print death message
+        else if ((param.equals("W") || param.equals("west")) && currRoom.getRoomName().equals("Courtyard")) {
+            result = "\n" + "As soon as you attempt to cross the bridge, the fragile cobblestone crumbles from beneath your feet!" + 
+            "\n" + "\n" + "You have died!" + "\n";
+        }
+
         // Otherwise, if direction or room are invalid, notify player
         else {
             result = "\n" + "You can't move in this direction." + "\n";
@@ -148,6 +154,7 @@ public class GameLogic {
     public static String playerUse(String param, GameState state) {
 
         Player player = state.getCurrPlayer();
+        Room currRoom = player.getLastRoom();
 
         // Default message if no branch is entered
         String result = "\n" + "You do not have this item!" + "\n";
@@ -155,6 +162,23 @@ public class GameLogic {
         // If player uses diary and item exists, print following message
         if (param.equals("Diary") && player.getInv().containsKey(param)) {
             result = "\n" + "The diary is locked!" + "\n";
+        }
+
+        // Else if player uses spellbook at castle bridge, print following message
+        else if (param.equals("Spellbook") && player.getInv().containsKey(param) && currRoom.getRoomName().equals("Courtyard")) {
+
+            result = "\n" + "You utter the words \"Light as a feather...\"" + " With a sudden woosh, you find youself flying! " + 
+            "You float straight over the crumbling bridge and enter through the castle doors!" + "\n";
+
+            // Change's player's current room
+            state.moveRoom(state.getMap().get(currRoom.getWest()));
+
+            // Assigns currRoom with next room entered
+            currRoom = player.getLastRoom();
+
+            // Concatenate next room's description to result
+            result += currRoom.getRoomDesc() + "\n";
+
         }
 
         // Else if player uses spellbook outside of usable area, print following message

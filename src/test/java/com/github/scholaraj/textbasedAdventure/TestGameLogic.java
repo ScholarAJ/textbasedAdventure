@@ -147,8 +147,8 @@ public class TestGameLogic {
             }, 
             () -> {
 
-                // Call initialize to reset state
-                initialize();
+                // Call moveRoom to reset state
+                state.moveRoom(gameMap.get("Forest"));
 
                 String nResult = GameLogic.playerMove("N", state);
                 String expected = "\n" + gameMap.get("Courtyard").getRoomDesc() + "\n";
@@ -161,8 +161,8 @@ public class TestGameLogic {
         assertAll("Invalid move commands in Forest", 
             () -> {
 
-                // Call initialize to reset state
-                initialize();
+                // Call moveRoom to reset state
+                state.moveRoom(gameMap.get("Forest"));
 
                 String invalidResult = GameLogic.playerMove("unknown", state);
                 String expected = "\n" + "You can't move in this direction." + "\n";
@@ -219,6 +219,94 @@ public class TestGameLogic {
 
             }
         );
+
+        state.moveRoom(gameMap.get("Courtyard"));
+
+        assertAll("Valid move commands in Courtyard", 
+            () -> {
+
+                String northResult = GameLogic.playerMove("north", state);
+                String expected = "\n" + gameMap.get("Lake").getRoomDesc() + "\n";
+
+                assertTrue(northResult.equals(expected));
+
+            }, 
+            () -> {
+
+                // Call moveRoom to reset state
+                state.moveRoom(gameMap.get("Courtyard"));
+
+                String nResult = GameLogic.playerMove("N", state);
+                String expected = "\n" + gameMap.get("Lake").getRoomDesc() + "\n";
+
+                assertTrue(nResult.equals(expected));
+
+            },
+            () -> {
+
+                // Call moveRoom to reset state
+                state.moveRoom(gameMap.get("Courtyard"));
+
+                String northResult = GameLogic.playerMove("south", state);
+                String expected = "\n" + gameMap.get("Forest").getRoomDesc() + "\n";
+
+                assertTrue(northResult.equals(expected));
+
+            }, 
+            () -> {
+
+                // Call moveRoom to reset state
+                state.moveRoom(gameMap.get("Courtyard"));
+
+                String nResult = GameLogic.playerMove("S", state);
+                String expected = "\n" + gameMap.get("Forest").getRoomDesc() + "\n";
+
+                assertTrue(nResult.equals(expected));
+
+            },
+            () -> {
+
+                // Call moveRoom to reset state
+                state.moveRoom(gameMap.get("Courtyard"));
+
+                String northResult = GameLogic.playerMove("west", state);
+                String expected = "\n" + "As soon as you attempt to cross the bridge, the fragile cobblestone crumbles from beneath your feet!" + "\n" + "\n" + "You have died!" + "\n";
+
+                assertTrue(northResult.equals(expected));
+
+            }, 
+            () -> {
+
+                // Call moveRoom to reset state
+                state.moveRoom(gameMap.get("Courtyard"));
+
+                String nResult = GameLogic.playerMove("W", state);
+                String expected = "\n" + gameMap.get("Forest").getRoomDesc() + "\n";
+
+                assertTrue(nResult.equals(expected));
+
+            }
+        );
+
+        assertAll("Invalid move commands in Courtyard", 
+            () -> {
+
+                String eastResult = GameLogic.playerMove("east", state);
+                String expected = "\n" + "You can't move in this direction." + "\n";
+
+                assertTrue(eastResult.equals(expected));
+
+            },
+            () -> {
+
+                String eResult = GameLogic.playerMove("E", state);
+                String expected = "\n" + "You can't move in this direction." + "\n";
+
+                assertTrue(eResult.equals(expected));
+
+            }
+        );
+
 
     }
 
@@ -319,6 +407,44 @@ public class TestGameLogic {
                         String expected = "\n" + "You do not have this item!" + "\n";
                         
                         assertTrue(sbResult.equals(expected));
+
+                    }
+                );
+
+            }
+        );
+
+        // Reacquire Spellbook for Courtyard test
+        state.obtainItem("Diary");
+        state.obtainItem("Key_1");
+        String userParam = "Diary";
+        Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
+        GameLogic.playerUse("Key_1", userInput, state);
+
+        state.moveRoom(gameMap.get("Courtyard"));
+
+        assertAll("Use commands in Courtyard", 
+            () -> {
+
+                assertAll("Valid use commands", 
+                    () -> {
+
+                        String sbResult = GameLogic.playerUse("Spellbook", state);
+                        String expected = "\n" + "You utter the words \"Light as a feather...\"" + " With a sudden woosh, you find youself flying! " + 
+                        "You float straight over the crumbling bridge and enter through the castle doors!" + "\n";
+                        
+                        assertTrue(sbResult.equals(expected));
+
+                    }
+                );
+                
+                assertAll("Invalid use commands", 
+                    () -> {
+
+                        String invalidResult = GameLogic.playerUse("Dummy", state);
+                        String expected = "\n" + "You do not have this item!" + "\n";
+
+                        assertTrue(invalidResult.equals(expected));
 
                     }
                 );
