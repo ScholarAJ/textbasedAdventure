@@ -38,7 +38,7 @@ public class GameLogic {
         }
 
         // Else if player looks at unlocked chest, print chest's description and give player diamond tear and trident
-        else if (param.equals("Stone") && (objList.containsKey(param))) {
+        else if (param.equals("Unlocked_Chest") && (objList.containsKey(param))) {
             result = "\n" + objList.get(param).getDesc() + "\n" + "You now have the Trident" + "!" + "\n"
             + "You now have the Diamond_Tear" + "!" + "\n";
             state.obtainItem("Trident");

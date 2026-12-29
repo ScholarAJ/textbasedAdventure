@@ -100,12 +100,12 @@ public class TestGameLogic {
             () -> {
 
                 String shovelResult = GameLogic.playerLook("Shovel", state);
-                String bcResult = GameLogic.playerLook("Buried Chest", state);
+                String bcResult = GameLogic.playerLook("Buried_Chest", state);
                 String fishResult = GameLogic.playerLook("Fish", state);
                 String spResult = GameLogic.playerLook("Shoeprints", state);
 
-                String shovelExpected = "\n" + objList.get("Shovel").getDesc() + "\n";
-                String bcExpected = "\n" + objList.get("Buried Chest").getDesc() + "\n";
+                String shovelExpected = "\n" + itemList.get("Shovel").getDesc() + "\n";
+                String bcExpected = "\n" + objList.get("Buried_Chest").getDesc() + "\n";
                 String fishExpected = "\n" + objList.get("Fish").getDesc() + "\n";
                 String spExpected = "\n" + objList.get("Shoeprints").getDesc() + "\n";
 

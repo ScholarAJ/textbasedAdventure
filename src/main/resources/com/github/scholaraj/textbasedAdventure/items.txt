@@ -20,7 +20,7 @@ End
 
 Shovel
 An iron shovel with a plain wooden handle.
-End 
+End
 
 Trident
 A cyan trident with an elaborate design. It flows like

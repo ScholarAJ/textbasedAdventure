@@ -39,6 +39,7 @@ End
 Lake
 You can see a clear blue lake further up ahead. Fish are paddling
 in the waters.
+End
 
 Buried_Chest
 There is a corner of a buried chest visible. You would have to dig it
@@ -59,7 +60,7 @@ Now that the padlock and chain are removed, you open the lid
 of the chest. Inside, you find a large cyan trident and a
 small tear-shaped diamond.
 Type: BG_Entity
-End 
+End
 
 Fish
 You are amazed by the sheer agility of this rainbow-scaled fish
@@ -68,7 +69,7 @@ catch it with the right tool.
 Type: BG_Entity
 End
 
-Prints
+Shoeprints
 A small set of shoeprints left by a pair of medieval boots.
 Whoever left these might be inside the castle you found earlier.
 Type: BG_Entity
