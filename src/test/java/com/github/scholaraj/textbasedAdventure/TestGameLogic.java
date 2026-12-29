@@ -164,6 +164,42 @@ public class TestGameLogic {
             }
         );
 
+        state.moveRoom(gameMap.get("Lake"));
+
+        assertAll("Invalid take commands in Courtyard", 
+            () -> {
+
+                String invalidResult = GameLogic.playerTake("Dummy", state);
+
+                assertTrue(invalidResult.equals("\n" + "You can't take this." + "\n"));
+
+            },
+            () -> {
+
+                // Attempt to take key without catching fish
+                String invalidResult = GameLogic.playerTake("Key_2", state);
+
+                assertTrue(invalidResult.equals("\n" + "You can't take this." + "\n"));
+
+            },
+            () -> {
+
+                // Attempt to take trident without opening chest
+                String invalidResult = GameLogic.playerTake("Trident", state);
+
+                assertTrue(invalidResult.equals("\n" + "You can't take this." + "\n"));
+
+            },
+            () -> {
+
+                // Attempt to take diamond tear without opening chest
+                String invalidResult = GameLogic.playerTake("Diamond_Tear", state);
+
+                assertTrue(invalidResult.equals("\n" + "You can't take this." + "\n"));
+
+            }
+        );
+
     }
 
     @Test
