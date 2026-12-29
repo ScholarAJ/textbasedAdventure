@@ -37,6 +37,14 @@ public class GameLogic {
             result = "\n" + "You can't see anything like this in your surroundings." + "\n";
         }
 
+        // Else if player looks at unlocked chest, print chest's description and give player diamond tear and trident
+        else if (param.equals("Stone") && (objList.containsKey(param))) {
+            result = "\n" + objList.get(param).getDesc() + "\n" + "You now have the Trident" + "!" + "\n"
+            + "You now have the Diamond_Tear" + "!" + "\n";
+            state.obtainItem("Trident");
+            state.obtainItem("Diamond_Tear");
+        }
+
         // Else if player looks at key 1 independently, reject action
         else if (param.equals("Key_1") && itemList.containsKey("Key_1")) {
             result = "\n" + "You can't see anything like this in your surroundings." + "\n";
@@ -88,6 +96,16 @@ public class GameLogic {
 
         // Else if player takes trident or diamond before removing lock from chest, reject action
         else if ((param.equals("Trident") || param.equals("Diamond_Tear")) && objList.containsKey("Locked_Chest")) {
+            result = "\n" + "You can't take this." + "\n";
+        }
+
+        // Else if player takes key 1 before checking stone, reject action
+        else if (param.equals("Key_1") && objList.containsKey("Stone")) {
+            result = "\n" + "You can't take this." + "\n";
+        }
+
+        // Else if player takes key 2 before spearing fish, reject action
+        else if (param.equals("Key_2") && objList.containsKey("Fish")) {
             result = "\n" + "You can't take this." + "\n";
         }
 
