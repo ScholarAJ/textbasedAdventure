@@ -212,8 +212,6 @@ public class GameLogic {
             result = "\n" + "You see no need to cast a spell here." + "\n";
         }
 
-        // Else if player uses torch outside of usable area, print following message
-
         return result;
 
     }

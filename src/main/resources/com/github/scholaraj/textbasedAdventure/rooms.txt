@@ -58,21 +58,20 @@ When you pass through the plain spruce door, you find yourself in an L-shaped co
 red carpet and pearly white walls. The walls are decorated with gold trim, as well as frames
 of different shapes and sizes. One catches your eye. It's a small rectangular frame, but the
 canvas appears totally blank. There's a bulge in the center, as if something is hidden
-behind it. Attached to the wall next to it is a large torch. There is also a bookshelf
-around the corner, packed with books on various subjects such as alchemy, magic, and the
-history of different kingdoms. A golden book is slightly loose from the rest, as if someone 
-had recently read it. Atop the bookshelf are a collection of vials, one of which is filled
-with a strange green liquid.
+behind it. There is also a bookshelf around the corner, packed with books on various subjects
+such as alchemy, magic, and the history of different kingdoms. A golden book is slightly loose
+from the rest, as if someone had recently read it. Atop the bookshelf are a collection of vials,
+one of which is filled with a strange green liquid.
 Adjacent_Rooms: S- 1st_Floor
 Environment: Bookshelf, Gold_Book, Blank_Canvas
-Inventory: Octagonal_Key, Green_Vial, Torch
+Inventory: Octagonal_Key, Green_Vial
 End
 
 Cellar 
-As you venture down the stairs into the cellar, you realize that it is almost
-pitch-black at the bottom. You cannot see anything except for the vague outline
-of a gargoyle statue. There are no doors that you can make out, but it is
-entirely possible that it is too dark to see them.
+As you step down the spiral staircase, you can make out a dimly lit cellar beneath you.
+Within this room are a few items of interest: a gargoyle statue with a tear-shaped
+indentation in its head, a rug beneath the statue in an odd position, and a mount
+on the wall carrying a shield.
 Adjacent_Rooms: N- 1st_Floor
 Environment: Statue, Rug, Mount
 Inventory: Flame_Ruby, Shield
