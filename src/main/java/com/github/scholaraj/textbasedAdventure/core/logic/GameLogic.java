@@ -225,8 +225,58 @@ public class GameLogic {
         // Default message if no branch is entered
         String result = "\n" + "You do not have this item!" + "\n";
 
-        // If player uses dagger and item exists, continue
-        if (param.equals("Dagger") && player.getInv().containsKey(param)) {
+        // If player uses shovel and item exists, continue
+        if (param.equals("Shovel") && player.getInv().containsKey(param)) {
+
+            // Ask player for target
+            System.out.println("\n" + "What target do you wish to use this on?" + "\n");
+            System.out.print(player.getName() + " > ");
+
+            // Get user's response
+            String userInput = scnr.nextLine();
+            userInput = userInput.trim();
+            userInput = App.formatParam(userInput);
+
+            // If player uses shovel on buried chest, print success message
+            if (userInput.equals("Buried_Chest") && currRoom.getRoomEnv().containsKey("Buried_Chest")) {
+
+                result = "\n" + "You dig deep, shoveling for a few minutes. " + 
+                "As you uncover the last patch of sand, you can clearly make out " + 
+                "a locked chest before you." + "\n";
+
+                // After player digs up chest, replace buried chest with locked chest
+                currRoom.removeRoomObj("Buried_Chest");
+                HashMap<String, Obj> loadedObjs = ReadData.readObjs();
+                currRoom.addRoomObj(loadedObjs.get("Locked_Chest"));
+
+            }
+
+            else if (userInput.equals("Locked_Chest") && currRoom.getRoomEnv().containsKey("Locked_Chest")) {
+
+                result = "\n" + "You bash the spade of your shovel against the rusted chain. With the applied force, " 
+                + "the chain breaks in two, sliding off the lid." + "\n";
+
+                // After player unlocks diary, replace locked chest with unlocked chest
+                currRoom.removeRoomObj("Locked_Chest");
+                HashMap<String, Obj> loadedObjs = ReadData.readObjs();
+                currRoom.addRoomObj(loadedObjs.get("Unlocked_Chest"));
+
+            }
+
+            // Else if no valid target exists, notify player
+            else if (!currRoom.getRoomEnv().containsKey(userInput)) {
+                result = "\n" + "There is no such target in the immediate vicinity." + "\n";
+            }
+
+            // Otherwise, the dagger yields no effect
+            else {
+                result = "\n" + "The " + param + " has no effect." + "\n";
+            }
+
+        }
+
+        // Else if player uses dagger and item exists, continue
+        else if (param.equals("Dagger") && player.getInv().containsKey(param)) {
 
             // Ask player for target
             System.out.println("\n" + "What target do you wish to use this on?" + "\n");
