@@ -40,11 +40,26 @@ Lake
 You can see a clear blue lake further up ahead. Fish are paddling
 in the waters.
 
-Chest
+Buried_Chest
 There is a corner of a wooden box visible. You would have to dig it
 out from the sand to inspect it closer.
 Type: BG_Entity
 End
+
+Locked_Chest
+You can now see a locked chest unearthed from the sand. There is
+a heavy iron chain attached to the padlock, firmly constricting
+the hinges of the lid. The chain appears rusted. You could probably
+break it off with enough force.
+Type: BG_Entity
+End
+
+Unlocked_Chest
+Now that the padlock and chain are removed, you open the lid
+of the chest. Inside, you find a large cyan trident and a
+small tear-shaped diamond.
+Type: BG_Entity
+End 
 
 Fish
 You are amazed by the sheer agility of this rainbow-scaled fish
