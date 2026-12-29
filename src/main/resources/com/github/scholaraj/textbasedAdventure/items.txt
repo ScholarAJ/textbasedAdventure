@@ -18,9 +18,9 @@ Key_1
 A key you found underneath a fake stone in the forest.
 End
 
-Key_2
-A second key you found inside the rainbow fish's mouth.
-End
+Shovel
+An iron shovel with a plain wooden handle.
+End 
 
 Trident
 A cyan trident with an elaborate design. It flows like
@@ -29,6 +29,10 @@ End
 
 Diamond_Tear
 A strange jewel fashioned in the shape of a tear.
+End
+
+Key_2
+A second key you found inside the rainbow fish's mouth.
 End
 
 Octagonal_Key

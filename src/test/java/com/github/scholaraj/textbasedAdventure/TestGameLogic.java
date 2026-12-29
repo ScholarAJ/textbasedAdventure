@@ -94,6 +94,39 @@ public class TestGameLogic {
             }
         );
 
+        state.moveRoom(gameMap.get("Lake"));
+
+        assertAll("Valid look commands in Lake", 
+            () -> {
+
+                String shovelResult = GameLogic.playerLook("Shovel", state);
+                String bcResult = GameLogic.playerLook("Buried Chest", state);
+                String fishResult = GameLogic.playerLook("Fish", state);
+                String spResult = GameLogic.playerLook("Shoeprints", state);
+
+                String shovelExpected = "\n" + objList.get("Shovel").getDesc() + "\n";
+                String bcExpected = "\n" + objList.get("Buried Chest").getDesc() + "\n";
+                String fishExpected = "\n" + objList.get("Fish").getDesc() + "\n";
+                String spExpected = "\n" + objList.get("Shoeprints").getDesc() + "\n";
+
+                assertTrue(shovelResult.equals(shovelExpected));
+                assertTrue(bcResult.equals(bcExpected));
+                assertTrue(fishResult.equals(fishExpected));
+                assertTrue(spResult.equals(spExpected));
+
+            }
+        );
+
+        assertAll("Invalid look commands in Lake", 
+            () -> {
+
+                String invalidResult = GameLogic.playerLook("Dummy", state);
+
+                assertTrue(invalidResult.equals("\n" + "You can't see anything like this in your surroundings." + "\n"));
+
+            }
+        );
+
     }
 
     @Test 

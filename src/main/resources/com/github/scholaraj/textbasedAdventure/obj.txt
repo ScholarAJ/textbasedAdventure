@@ -41,7 +41,7 @@ You can see a clear blue lake further up ahead. Fish are paddling
 in the waters.
 
 Buried_Chest
-There is a corner of a wooden box visible. You would have to dig it
+There is a corner of a buried chest visible. You would have to dig it
 out from the sand to inspect it closer.
 Type: BG_Entity
 End

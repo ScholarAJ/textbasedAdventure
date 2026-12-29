@@ -22,17 +22,32 @@ public class GameLogic {
 
         String result;
 
-        // If player looks at stone, print stone's description and give player key 1
-        if (param.equals("Stone") && (objList.containsKey(param))) {
+        // If player looks at key 2 independently, reject action
+        if (param.equals("Key_2") && itemList.containsKey("Key_2")) {
+            result = "\n" + "You can't see anything like this in your surroundings." + "\n";
+        }
+
+        // Else if player looks at trident or diamond before digging up chest, reject action
+        else if ((param.equals("Trident") || param.equals("Diamond_Tear")) && objList.containsKey("Buried_Chest")) {
+            result = "\n" + "You can't see anything like this in your surroundings." + "\n";
+        }
+
+        // Else if player looks at trident or diamond before removing lock from chest, reject action
+        else if ((param.equals("Trident") || param.equals("Diamond_Tear")) && objList.containsKey("Locked_Chest")) {
+            result = "\n" + "You can't see anything like this in your surroundings." + "\n";
+        }
+
+        // Else if player looks at key 1 independently, reject action
+        else if (param.equals("Key_1") && itemList.containsKey("Key_1")) {
+            result = "\n" + "You can't see anything like this in your surroundings." + "\n";
+        }
+
+        // Else if player looks at stone, print stone's description and give player key 1
+        else if (param.equals("Stone") && (objList.containsKey(param))) {
             result = "\n" + objList.get(param).getDesc() + "\n" + "You now have the Key_1" + "!" + "\n";
             state.obtainItem("Key_1");
         }
 
-        // Else if player looks at existing entity, print entity's description
-        else if ((objList.containsKey(param))) {
-            result = "\n" + objList.get(param).getDesc() + "\n";
-        }
-        
         // Else if player looks at existing entity, print entity's description
         else if ((objList.containsKey(param))) {
             result = "\n" + objList.get(param).getDesc() + "\n";
@@ -61,12 +76,23 @@ public class GameLogic {
 
         Player player = state.getCurrPlayer();
         Room currRoom = player.getLastRoom();
+        HashMap<String, Obj> objList = currRoom.getRoomEnv(); 
         HashMap<String, Item> itemList = currRoom.getRoomInv();
         
         String result;
 
-        // If player takes item and item exists, add it to inventory
-        if(itemList.containsKey(param)) {
+        // If player takes trident or diamond before digging up chest, reject action
+        if ((param.equals("Trident") || param.equals("Diamond_Tear")) && objList.containsKey("Buried_Chest")) {
+            result = "\n" + "You can't take this." + "\n";
+        }
+
+        // Else if player takes trident or diamond before removing lock from chest, reject action
+        else if ((param.equals("Trident") || param.equals("Diamond_Tear")) && objList.containsKey("Locked_Chest")) {
+            result = "\n" + "You can't take this." + "\n";
+        }
+
+        // Else if player takes item and item exists, add it to inventory
+        else if(itemList.containsKey(param)) {
             result = "\n" + "You now have the " + param + "!" + "\n";
             state.obtainItem(param);
         }
