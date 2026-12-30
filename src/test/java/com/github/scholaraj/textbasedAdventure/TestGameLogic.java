@@ -370,6 +370,9 @@ public class TestGameLogic {
         assertAll("Invalid move commands in Courtyard", 
             () -> {
 
+                // Call moveRoom to reset state
+                state.moveRoom(gameMap.get("Courtyard"));
+
                 String eastResult = GameLogic.playerMove("east", state);
                 String expected = "\n" + "You can't move in this direction." + "\n";
 
@@ -412,6 +415,9 @@ public class TestGameLogic {
 
         assertAll("Invalid move commands in Lake",
             () -> {
+
+                // Call moveRoom to reset state
+                state.moveRoom(gameMap.get("Lake"));
 
                 String eastResult = GameLogic.playerMove("north", state);
                 String expected = "\n" + "You can't move in this direction." + "\n";
@@ -567,17 +573,17 @@ public class TestGameLogic {
             }
         );
 
-        // Reacquire Spellbook for Courtyard test
-        state.obtainItem("Diary");
-        state.obtainItem("Key_1");
-        String userParam = "Diary";
-        Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
-        GameLogic.playerUse("Key_1", userInput, state);
-
         state.moveRoom(gameMap.get("Courtyard"));
 
         assertAll("Use commands in Courtyard", 
             () -> {
+
+                // Reacquire Spellbook for Courtyard test
+                state.obtainItem("Diary");
+                state.obtainItem("Key_1");
+                String userParam = "Diary";
+                Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
+                GameLogic.playerUse("Key_1", userInput, state);
 
                 assertAll("Valid use commands", 
                     () -> {
@@ -598,6 +604,77 @@ public class TestGameLogic {
                         String expected = "\n" + "You do not have this item!" + "\n";
 
                         assertTrue(invalidResult.equals(expected));
+
+                    }
+                );
+
+            }
+        );
+
+        state.moveRoom(gameMap.get("Lake"));
+
+        assertAll("Use commands in Lake", 
+            () -> {
+
+                // Obtain shovel before using
+                state.obtainItem("Shovel");
+
+                assertAll("Valid use commands", 
+                    () -> {
+
+                        // Create Scanner with simulated input
+                        String userParam = "Buried_Chest";
+                        Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
+
+                        // Test for using shovel first time
+                        String shovelResult = GameLogic.playerUse("Shovel", userInput, state);
+                        String expected = "\n" + "You dig deep, shoveling for a few minutes. " + 
+                        "As you uncover the last patch of sand, you can clearly make out " + 
+                        "a locked chest before you." + "\n";
+
+                        assertTrue(shovelResult.equals(expected));
+
+                    },
+                    () -> {
+
+                        // Create Scanner with simulated input
+                        String userParam = "Locked_Chest";
+                        Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
+
+                        // Test for using shovel second time
+                        String shovelResult = GameLogic.playerUse("Shovel", userInput, state);
+                        String expected = "\n" + "You bash the spade of your shovel against the rusted chain." 
+                        + " With the applied force, " + "the chain breaks in two, sliding off the lid." + "\n";
+
+                        assertTrue(shovelResult.equals(expected));
+
+                    }
+                );
+
+                assertAll("Invalid use commands", 
+                    () -> {
+
+                        String invalidResult = GameLogic.playerUse("Dummy", state);
+                        String expected = "\n" + "You do not have this item!" + "\n";
+
+                        assertTrue(invalidResult.equals(expected));
+
+                    },
+                    () -> {
+
+                        // Reset state so player has no items
+                        initialize();
+                        state.moveRoom(gameMap.get("Lake"));
+
+                        // Create Scanner with simulated input
+                        String userParam = "Buried_Chest";
+                        Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
+
+                        // Test for using shovel without item
+                        String shovelResult = GameLogic.playerUse("Shovel", userInput, state);
+                        String expected = "\n" + "You do not have this item!" + "\n";
+
+                        assertTrue(shovelResult.equals(expected));
 
                     }
                 );
