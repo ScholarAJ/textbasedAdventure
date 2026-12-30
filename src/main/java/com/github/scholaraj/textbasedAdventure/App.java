@@ -216,14 +216,14 @@ public class App {
                         capitalized = capitalized.toUpperCase();
 
                         // Replace first word with capitalized version
-                        param = param.replace(param.substring(firstLetter, firstLetter + 1), capitalized);
+                        param = param.replaceFirst(param.substring(firstLetter, firstLetter + 1), capitalized);
 
                         // Create capitalized version of second word
                         capitalized = param.substring(secondLetter, secondLetter + 1);
                         capitalized = capitalized.toUpperCase();
 
                         // Replace second word with capitalized version
-                        param = param.replace(param.substring(secondLetter, secondLetter + 1), capitalized);
+                        param = param.replaceFirst(param.substring(secondLetter, secondLetter + 1), capitalized);
 
                     }
 
@@ -237,15 +237,15 @@ public class App {
                         String lowercase = param.substring(firstLetter + 1, param.indexOf("_"));
                         lowercase = lowercase.toLowerCase();
 
-                        // Replace remaining letters first word with lowercase version
-                        param = param.replace(param.substring(firstLetter + 1, param.indexOf("_")), lowercase);
+                        // Replace remaining letters of first word with lowercase version
+                        param = param.replaceFirst(param.substring(firstLetter + 1, param.indexOf("_")), lowercase);
 
                         // Create capitalized version of second word
                         lowercase = param.substring(secondLetter + 1);
                         lowercase = lowercase.toLowerCase();
 
                         // Replace second word with capitalized version
-                        param = param.replace(param.substring(secondLetter + 1), lowercase);
+                        param = param.replaceFirst(param.substring(secondLetter + 1), lowercase);
 
                     }
 
@@ -259,7 +259,7 @@ public class App {
                         lowercase = lowercase.toLowerCase();
 
                         // Replace remaining letters of word with lowercase version
-                        param = param.replace(param.substring(firstLetter + 1, param.indexOf("_")), lowercase);
+                        param = param.replaceFirst(param.substring(firstLetter + 1, param.indexOf("_")), lowercase);
 
                     }
 
@@ -273,7 +273,7 @@ public class App {
                         capitalized = capitalized.toUpperCase();
 
                         // Replace word with capitalized version
-                        param = param.replace(param.substring(firstLetter, firstLetter + 1), capitalized);
+                        param = param.replaceFirst(param.substring(firstLetter, firstLetter + 1), capitalized);
 
                     }
 
@@ -292,7 +292,7 @@ public class App {
                         lowercase = lowercase.toLowerCase();
 
                         // Replace remaining letters of word with lowercase version
-                        param = param.replace(param.substring(firstLetter + 1), lowercase);
+                        param = param.replaceFirst(param.substring(firstLetter + 1), lowercase);
 
                     }
 
@@ -306,7 +306,7 @@ public class App {
                         capitalized = capitalized.toUpperCase();
 
                         // Replace word with capitalized version
-                        param = param.replace(param.substring(firstLetter, firstLetter + 1), capitalized);
+                        param = param.replaceFirst(param.substring(firstLetter, firstLetter + 1), capitalized);
 
                     }
 
