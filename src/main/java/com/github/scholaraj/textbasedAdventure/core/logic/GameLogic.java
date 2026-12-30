@@ -243,8 +243,54 @@ public class GameLogic {
         // Default message if no branch is entered
         String result = "\n" + "You do not have this item!" + "\n";
 
-        // If player uses shovel and item exists, continue
-        if (param.equals("Shovel") && player.getInv().containsKey(param)) {
+        // Else if player uses trident and item exists, continue
+        if (param.equals("Trident") && player.getInv().containsKey(param)) {
+
+            // Ask player for target
+            System.out.println("\n" + "What target do you wish to use this on?" + "\n");
+            System.out.print(player.getName() + " > ");
+
+            // Get user's response
+            String userInput = scnr.nextLine();
+            userInput = userInput.trim();
+            userInput = App.formatParam(userInput);
+
+            // If player uses trident on themselves, print warning message
+            if (userInput.equals("Self")) {
+                result = "\n" + "This course of action would be counterproductive." + "\n";
+            }
+
+            // Else if player uses trident on fish, print success message
+            else if (userInput.equals("Fish") && currRoom.getRoomEnv().containsKey("Fish")) {
+                result = "\n" + "As you attempt to spear the fish with the trident, something miraculous happens!" + 
+                " The moment the three-pronged weapon touched the surface of the lake, the waters parted beneath it! " 
+                + "The fish you were aiming for, now rendered motionless, was pierced by the trident easily." + 
+                "You catch a glimpse of a golden key in the fish's mouth. Scooping it up, you pluck the key from " + 
+                "The fish's mouth." + "\n" + "You now have the Key_2!" + "\n";
+                state.obtainItem("Key_2");
+            }
+
+            // Else if player uses trident on troll, print death message
+            else if (userInput.equals("Troll") && currRoom.getRoomEnv().containsKey("Troll")) {
+                result = "\n" + "As you prepare to attack the troll, its eyes snap open suddenly! It grabs your arm and crushes your wrist painfully!"
+                + " You barely have the chance to process what has happened before it smashes your head with its club!!" + "\n" + "\n" + "You have died!" + 
+                "\n";
+            }
+
+            // Else if no valid target exists, notify player
+            else if (!currRoom.getRoomEnv().containsKey(userInput)) {
+                result = "\n" + "There is no such target in the immediate vicinity." + "\n";
+            }
+
+            // Otherwise, the dagger yields no effect
+            else {
+                result = "\n" + "The " + param + " has no effect." + "\n";
+            }
+
+        }
+
+        // Else if player uses shovel and item exists, continue
+        else if (param.equals("Shovel") && player.getInv().containsKey(param)) {
 
             // Ask player for target
             System.out.println("\n" + "What target do you wish to use this on?" + "\n");

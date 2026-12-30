@@ -58,6 +58,17 @@ public class TestGameLogic {
 
                 assertTrue(invalidResult.equals("\n" + "You can't see anything like this in your surroundings." + "\n"));
 
+            },
+            () -> {
+
+                // Reset state so player has no items
+                initialize();
+
+                // Examining key 1 before it is revealed
+                String invalidResult = GameLogic.playerLook("Key_1", state);
+
+                assertTrue(invalidResult.equals("\n" + "You can't see anything like this in your surroundings." + "\n"));
+
             }
         );
 
@@ -114,6 +125,36 @@ public class TestGameLogic {
                 assertTrue(fishResult.equals(fishExpected));
                 assertTrue(spResult.equals(spExpected));
 
+            },
+            () -> {
+
+                // Set state for locked chest look command
+                String userParam = "Buried_Chest";
+                Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
+
+                GameLogic.playerTake("Shovel", state);
+                GameLogic.playerUse("Shovel", userInput, state);
+
+                String lcResult = GameLogic.playerLook("Locked_Chest", state);
+                String lcExpected = "\n" + objList.get("Locked_Chest").getDesc() + "\n";
+
+                assertTrue(lcResult.equals(lcExpected));
+
+            },
+            () -> {
+
+                // Set state for unlocked chest look command
+                String userParam = "Locked_Chest";
+                Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
+
+                GameLogic.playerUse("Shovel", userInput, state);
+
+                String ucResult = GameLogic.playerLook("Unlocked_Chest", state);
+                String ucExpected = "\n" + objList.get("Unlocked_Chest").getDesc() + "\n" + "You now have the Trident" + "!" 
+                + "\n" + "You now have the Diamond_Tear" + "!" + "\n";
+
+                assertTrue(ucResult.equals(ucExpected));
+
             }
         );
 
@@ -121,6 +162,34 @@ public class TestGameLogic {
             () -> {
 
                 String invalidResult = GameLogic.playerLook("Dummy", state);
+
+                assertTrue(invalidResult.equals("\n" + "You can't see anything like this in your surroundings." + "\n"));
+
+            },
+            () -> {
+
+                // Reset state so player has no items
+                initialize();
+                state.moveRoom(gameMap.get("Lake"));
+
+                // Examining key 2 before it is revealed
+                String invalidResult = GameLogic.playerLook("Key_2", state);
+
+                assertTrue(invalidResult.equals("\n" + "You can't see anything like this in your surroundings." + "\n"));
+
+            },
+            () -> {
+
+                // Examining trident before it is revealed
+                String invalidResult = GameLogic.playerLook("Trident", state);
+
+                assertTrue(invalidResult.equals("\n" + "You can't see anything like this in your surroundings." + "\n"));
+
+            },
+            () -> {
+
+                // Examining diamond tear before it is revealed
+                String invalidResult = GameLogic.playerLook("Diamond_Tear", state);
 
                 assertTrue(invalidResult.equals("\n" + "You can't see anything like this in your surroundings." + "\n"));
 
@@ -573,8 +642,6 @@ public class TestGameLogic {
             }
         );
 
-        state.moveRoom(gameMap.get("Courtyard"));
-
         assertAll("Use commands in Courtyard", 
             () -> {
 
@@ -584,6 +651,8 @@ public class TestGameLogic {
                 String userParam = "Diary";
                 Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
                 GameLogic.playerUse("Key_1", userInput, state);
+
+                state.moveRoom(gameMap.get("Courtyard"));
 
                 assertAll("Valid use commands", 
                     () -> {
@@ -647,6 +716,25 @@ public class TestGameLogic {
                         + " With the applied force, " + "the chain breaks in two, sliding off the lid." + "\n";
 
                         assertTrue(shovelResult.equals(expected));
+
+                    },
+                    () -> {
+
+                        // Obtain trident before using
+                        state.obtainItem("Trident");
+
+                        // Create Scanner with simulated input
+                        String userParam = "Fish";
+                        Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
+
+                        String tridentResult = GameLogic.playerUse("Trident", userInput, state);
+                        String expected = "\n" + "As you attempt to spear the fish with the trident, something miraculous " +
+                        "happens! The moment the three-pronged weapon touched the surface of the lake, the waters parted " +
+                        "beneath it! The fish you were aiming for, now rendered motionless, was pierced by the trident easily." + 
+                        "You catch a glimpse of a golden key in the fish's mouth. Scooping it up, you pluck the key from " + 
+                        "The fish's mouth." + "\n" + "You now have the Key_2!" + "\n";
+
+                        assertTrue(tridentResult.equals(expected));
 
                     }
                 );
