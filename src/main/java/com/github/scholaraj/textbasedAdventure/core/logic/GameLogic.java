@@ -28,13 +28,34 @@ public class GameLogic {
             result = "\n" + "You can't see anything like this in your surroundings." + "\n";
         }
 
-        // Else if player looks at trident or diamond before digging up chest, reject action
+        // Else if player looks at trident or diamond tear, continue
         else if ((param.equals("Trident") || param.equals("Diamond_Tear")) && objList.containsKey("Chest")) {
-            result = "\n" + "You can't see anything like this in your surroundings." + "\n";
+
+            // If player has unlocked chest, allow player to see items
+            if (objList.get("Chest").getDesc().equals("Now that the padlock and chain are removed, you open the lid "
+            + "of the chest. Inside, you find a large cyan trident and a small tear-shaped diamond.")) {
+
+                // If player looks at item in room, print item's description
+                if ((itemList.containsKey(param))) {
+                    result = "\n" + itemList.get(param).getDesc() + "\n";
+                }
+
+                // Otherwise if player looks at item in inventory, print item's description
+                else if ((player.getInv().containsKey(param))) {
+                    result = "\n" + player.getInv().get(param).getDesc() + "\n";
+                }
+
+            }
+            
+            // Otherwise, notify player item does not exist
+            else {
+                result = "\n" + "You can't see anything like this in your surroundings." + "\n";
+            }
+
         }
 
         // Else if player looks at unlocked chest, print chest's description and give player diamond tear and trident
-        else if (param.equals("Chest") && (objList.containsKey(param))) {
+        else if (param.equals("Chest") && objList.containsKey(param)) {
 
             // If chest has been unlocked, notify player of new items
             if (objList.get("Chest").getDesc().equals("Now that the padlock and chain are removed, you open the lid "
