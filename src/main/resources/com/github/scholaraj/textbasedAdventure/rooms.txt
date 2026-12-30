@@ -34,7 +34,7 @@ be the corner of a wooden chest, just peeking out of the sand. You can see a lar
 rainbow-scaled fish splashing beneath the surface of the lake. Its speed is quite
 remarkable.
 Adjacent_Rooms: S- Courtyard
-Environment: Buried_Chest, Fish, Shoeprints
+Environment: Chest, Fish, Shoeprints
 Inventory: Shovel, Key_2, Trident, Diamond_Tear
 End
 

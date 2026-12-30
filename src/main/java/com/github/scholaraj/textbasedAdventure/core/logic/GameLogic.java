@@ -20,7 +20,8 @@ public class GameLogic {
         HashMap<String, Obj> objList = currRoom.getRoomEnv(); 
         HashMap<String, Item> itemList = currRoom.getRoomInv(); 
 
-        String result;
+        // Default message if no entity or item is found
+        String result = "\n" + "You can't see anything like this in your surroundings." + "\n";
 
         // If player looks at key 2 independently, reject action
         if (param.equals("Key_2") && itemList.containsKey("Key_2")) {
@@ -28,21 +29,29 @@ public class GameLogic {
         }
 
         // Else if player looks at trident or diamond before digging up chest, reject action
-        else if ((param.equals("Trident") || param.equals("Diamond_Tear")) && objList.containsKey("Buried_Chest")) {
-            result = "\n" + "You can't see anything like this in your surroundings." + "\n";
-        }
-
-        // Else if player looks at trident or diamond before removing lock from chest, reject action
-        else if ((param.equals("Trident") || param.equals("Diamond_Tear")) && objList.containsKey("Locked_Chest")) {
+        else if ((param.equals("Trident") || param.equals("Diamond_Tear")) && objList.containsKey("Chest")) {
             result = "\n" + "You can't see anything like this in your surroundings." + "\n";
         }
 
         // Else if player looks at unlocked chest, print chest's description and give player diamond tear and trident
-        else if (param.equals("Unlocked_Chest") && (objList.containsKey(param))) {
-            result = "\n" + objList.get(param).getDesc() + "\n" + "You now have the Trident" + "!" + "\n"
-            + "You now have the Diamond_Tear" + "!" + "\n";
-            state.obtainItem("Trident");
-            state.obtainItem("Diamond_Tear");
+        else if (param.equals("Chest") && (objList.containsKey(param))) {
+
+            // If chest has been unlocked, notify player of new items
+            if (objList.get("Chest").getDesc().equals("Now that the padlock and chain are removed, you open the lid "
+            + "of the chest. Inside, you find a large cyan trident and a small tear-shaped diamond.")) {
+
+                result = "\n" + objList.get(param).getDesc() + "\n" + "You now have the Trident" + "!" + "\n"
+                + "You now have the Diamond_Tear" + "!" + "\n";
+                state.obtainItem("Trident");
+                state.obtainItem("Diamond_Tear");
+
+            }
+
+            // Otherwise, print normal description of chest
+            else {
+                result = "\n" + objList.get(param).getDesc() + "\n";
+            }
+
         }
 
         // Else if player looks at key 1 independently, reject action
@@ -71,11 +80,6 @@ public class GameLogic {
             result = "\n" + player.getInv().get(param).getDesc() + "\n";
         }
 
-        // Otherwise, if no valid entity exists, notify player
-        else {
-            result = "\n" + "You can't see anything like this in your surroundings." + "\n";
-        }
-
         return result;
         
     }
@@ -89,13 +93,8 @@ public class GameLogic {
         
         String result;
 
-        // If player takes trident or diamond before digging up chest, reject action
-        if ((param.equals("Trident") || param.equals("Diamond_Tear")) && objList.containsKey("Buried_Chest")) {
-            result = "\n" + "You can't take this." + "\n";
-        }
-
-        // Else if player takes trident or diamond before removing lock from chest, reject action
-        else if ((param.equals("Trident") || param.equals("Diamond_Tear")) && objList.containsKey("Locked_Chest")) {
+        // If player takes trident or diamond before digging up chest or unlocking it, reject action
+        if ((param.equals("Trident") || param.equals("Diamond_Tear")) && objList.containsKey("Chest")) {
             result = "\n" + "You can't take this." + "\n";
         }
 
@@ -282,7 +281,7 @@ public class GameLogic {
                 result = "\n" + "There is no such target in the immediate vicinity." + "\n";
             }
 
-            // Otherwise, the dagger yields no effect
+            // Otherwise, the trident yields no effect
             else {
                 result = "\n" + "The " + param + " has no effect." + "\n";
             }
@@ -301,29 +300,42 @@ public class GameLogic {
             userInput = userInput.trim();
             userInput = App.formatParam(userInput);
 
-            // If player uses shovel on buried chest, print success message
-            if (userInput.equals("Buried_Chest") && currRoom.getRoomEnv().containsKey("Buried_Chest")) {
+            if (userInput.equals("Chest") && currRoom.getRoomEnv().containsKey(userInput)) {
 
-                result = "\n" + "You dig deep, shoveling for a few minutes. " + 
-                "As you uncover the last patch of sand, you can clearly make out " + 
-                "a locked chest before you." + "\n";
+                String chestDesc = currRoom.getRoomEnv().get("Chest").getDesc();
 
-                // After player digs up chest, replace buried chest with locked chest
-                currRoom.removeRoomObj("Buried_Chest");
-                HashMap<String, Obj> loadedObjs = ReadData.readObjs();
-                currRoom.addRoomObj(loadedObjs.get("Locked_Chest"));
+                if (chestDesc.equals("There is a corner of a buried chest visible. You would have to dig it out "
+                + "from the sand to inspect it closer.")) {
 
-            }
+                    result = "\n" + "You dig deep, shoveling for a few minutes. " + 
+                    "As you uncover the last patch of sand, you can clearly make out " + 
+                    "a locked chest before you." + "\n";
 
-            else if (userInput.equals("Locked_Chest") && currRoom.getRoomEnv().containsKey("Locked_Chest")) {
+                    String updatedDesc = "You can now see a locked chest unearthed from the sand. There is a "
+                    + "heavy iron chain attached to the padlock, firmly constricting the lid. The chain appears rusted. " 
+                    + "You could probably break it off with enough force."; 
 
-                result = "\n" + "You bash the spade of your shovel against the rusted chain. With the applied force, " 
-                + "the chain breaks in two, sliding off the lid." + "\n";
+                    state.updateObj(userInput, updatedDesc);
 
-                // After player unlocks diary, replace locked chest with unlocked chest
-                currRoom.removeRoomObj("Locked_Chest");
-                HashMap<String, Obj> loadedObjs = ReadData.readObjs();
-                currRoom.addRoomObj(loadedObjs.get("Unlocked_Chest"));
+                }
+
+                else if (chestDesc.equals("You can now see a locked chest unearthed from the sand. There is a "
+                + "heavy iron chain attached to the padlock, firmly constricting the lid. The chain appears rusted. " 
+                + "You could probably break it off with enough force.")) {
+
+                    result = "\n" + "You bash the spade of your shovel against the rusted chain. With the applied force, " 
+                    + "the chain breaks in two, sliding off the lid." + "\n";
+
+                    String updatedDesc = "Now that the padlock and chain are removed, you open the lid " +
+                    "of the chest. Inside, you find a large cyan trident and a small tear-shaped diamond.";
+                    
+                    state.updateObj(userInput, updatedDesc);
+
+                }
+
+                else {
+                    result = "\n" + "The lock on the chest is already broken." + "\n";
+                }
 
             }
 
@@ -332,7 +344,7 @@ public class GameLogic {
                 result = "\n" + "There is no such target in the immediate vicinity." + "\n";
             }
 
-            // Otherwise, the dagger yields no effect
+            // Otherwise, the shovel yields no effect
             else {
                 result = "\n" + "The " + param + " has no effect." + "\n";
             }
@@ -393,7 +405,7 @@ public class GameLogic {
                 result = "\n" + "The key unlocks the diary with a click! It appears what you have found is actually a spellbook!" + "\n";
 
                 // After player unlocks diary, replace diary item with spellbook
-                currRoom.removeRoomItem("Diary");
+                player.removeItem("Diary");
                 HashMap<String, Item> loadedItems = ReadData.readItems();
                 player.addItem(loadedItems.get("Spellbook"));
             }

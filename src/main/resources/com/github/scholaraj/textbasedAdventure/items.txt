@@ -1,5 +1,5 @@
 Dagger
-A jeweled dagger you found on your person.
+A jeweled dagger you have on your person.
 Freshly sharpened.
 End
 

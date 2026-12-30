@@ -111,12 +111,12 @@ public class TestGameLogic {
             () -> {
 
                 String shovelResult = GameLogic.playerLook("Shovel", state);
-                String bcResult = GameLogic.playerLook("Buried_Chest", state);
+                String bcResult = GameLogic.playerLook("Chest", state);
                 String fishResult = GameLogic.playerLook("Fish", state);
                 String spResult = GameLogic.playerLook("Shoeprints", state);
 
                 String shovelExpected = "\n" + itemList.get("Shovel").getDesc() + "\n";
-                String bcExpected = "\n" + objList.get("Buried_Chest").getDesc() + "\n";
+                String bcExpected = "\n" + objList.get("Chest").getDesc() + "\n";
                 String fishExpected = "\n" + objList.get("Fish").getDesc() + "\n";
                 String spExpected = "\n" + objList.get("Shoeprints").getDesc() + "\n";
 
@@ -129,14 +129,16 @@ public class TestGameLogic {
             () -> {
 
                 // Set state for locked chest look command
-                String userParam = "Buried_Chest";
+                String userParam = "Chest";
                 Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
 
                 GameLogic.playerTake("Shovel", state);
                 GameLogic.playerUse("Shovel", userInput, state);
 
-                String lcResult = GameLogic.playerLook("Locked_Chest", state);
-                String lcExpected = "\n" + objList.get("Locked_Chest").getDesc() + "\n";
+                String lcResult = GameLogic.playerLook("Chest", state);
+                String lcExpected = "\n" + "You can now see a locked chest unearthed from the sand. There is " +
+                "a heavy iron chain attached to the padlock, firmly constricting the lid. The chain appears rusted. " 
+                + "You could probably break it off with enough force." + "\n";
 
                 assertTrue(lcResult.equals(lcExpected));
 
@@ -144,14 +146,15 @@ public class TestGameLogic {
             () -> {
 
                 // Set state for unlocked chest look command
-                String userParam = "Locked_Chest";
+                String userParam = "Chest";
                 Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
 
                 GameLogic.playerUse("Shovel", userInput, state);
 
-                String ucResult = GameLogic.playerLook("Unlocked_Chest", state);
-                String ucExpected = "\n" + objList.get("Unlocked_Chest").getDesc() + "\n" + "You now have the Trident" + "!" 
-                + "\n" + "You now have the Diamond_Tear" + "!" + "\n";
+                String ucResult = GameLogic.playerLook("Chest", state);
+                String ucExpected = "\n" + "Now that the padlock and chain are removed, you open the lid " +
+                "of the chest. Inside, you find a large cyan trident and a small tear-shaped diamond." + "\n" 
+                + "You now have the Trident" + "!" + "\n" + "You now have the Diamond_Tear" + "!" + "\n";
 
                 assertTrue(ucResult.equals(ucExpected));
 
@@ -194,6 +197,20 @@ public class TestGameLogic {
                 assertTrue(invalidResult.equals("\n" + "You can't see anything like this in your surroundings." + "\n"));
 
             }
+        );
+
+        state.moveRoom(gameMap.get("1st_Floor"));
+
+        assertAll("Valid look commands in 1st_Floor", 
+            () -> {
+
+            }
+        );
+
+        assertAll("Invalid look commands in 1st_Floor", 
+            () -> {
+
+            } 
         );
 
     }
@@ -245,7 +262,7 @@ public class TestGameLogic {
             }
         );
 
-        assertAll("Invalid take commands in Courtyard", 
+        assertAll("Invalid take commands in Lake", 
             () -> {
 
                 String invalidResult = GameLogic.playerTake("Dummy", state);
@@ -692,7 +709,7 @@ public class TestGameLogic {
                     () -> {
 
                         // Create Scanner with simulated input
-                        String userParam = "Buried_Chest";
+                        String userParam = "Chest";
                         Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
 
                         // Test for using shovel first time
@@ -707,13 +724,13 @@ public class TestGameLogic {
                     () -> {
 
                         // Create Scanner with simulated input
-                        String userParam = "Locked_Chest";
+                        String userParam = "Chest";
                         Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
 
                         // Test for using shovel second time
                         String shovelResult = GameLogic.playerUse("Shovel", userInput, state);
-                        String expected = "\n" + "You bash the spade of your shovel against the rusted chain." 
-                        + " With the applied force, " + "the chain breaks in two, sliding off the lid." + "\n";
+                        String expected = "\n" + "You bash the spade of your shovel against the rusted chain. " 
+                        + "With the applied force, " + "the chain breaks in two, sliding off the lid." + "\n";
 
                         assertTrue(shovelResult.equals(expected));
 
