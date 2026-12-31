@@ -369,6 +369,28 @@ public class TestGameLogic {
             }
         );
 
+        state.moveRoom(gameMap.get("Art_Gallery"));
+
+        assertAll("Valid take commands in Art_Gallery", 
+            () -> {
+        
+                String vialResult = GameLogic.playerTake("Green_Vial", state);
+
+                assertTrue(vialResult.equals("\n" + "You now have the Green_Vial!" + "\n"));
+
+            }
+        );
+
+        assertAll("Invalid take commands in Art_Gallery", 
+            () -> {
+
+                String okResult = GameLogic.playerTake("Octagonal_Key", state);
+
+                assertTrue(okResult.equals("\n" + "You can't take this." + "\n"));
+
+            }
+        );
+
     }
 
     @Test

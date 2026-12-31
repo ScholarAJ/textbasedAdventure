@@ -123,8 +123,13 @@ public class GameLogic {
         
         String result;
 
-        // If player takes trident or diamond before digging up chest or unlocking it, reject action
-        if ((param.equals("Trident") || param.equals("Diamond_Tear")) && objList.containsKey("Chest")) {
+        // If player takes octagonal key before cutting canvas, reject action
+        if (param.equals("Octagonal_Key") && objList.containsKey("Blank_Canvas")) {
+            result = "\n" + "You can't take this." + "\n";
+        }
+
+        // Else if player takes trident or diamond before digging up chest or unlocking it, reject action
+        else if ((param.equals("Trident") || param.equals("Diamond_Tear")) && objList.containsKey("Chest")) {
             result = "\n" + "You can't take this." + "\n";
         }
 
