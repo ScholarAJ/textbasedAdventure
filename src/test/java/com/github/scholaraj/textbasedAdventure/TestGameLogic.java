@@ -142,6 +142,8 @@ public class TestGameLogic {
 
                 assertTrue(lcResult.equals(lcExpected));
 
+                userInput.close();
+
             },
             () -> {
 
@@ -230,6 +232,46 @@ public class TestGameLogic {
                 assertTrue(invalidResult.equals("\n" + "You can't see anything like this in your surroundings." + "\n"));
 
             } 
+        );
+
+        state.moveRoom(gameMap.get("Art_Gallery"));
+
+        assertAll("Valid look commands in Art_Gallery", 
+            () -> {
+                
+                String bsExpected = "\n" + objList.get("Bookshelf").getDesc() + "\n";
+                String bookExpected = "\n" + objList.get("Gold_Book").getDesc() + "\n";
+                String canvasExpected = "\n" + objList.get("Blank_Canvas").getDesc() + "\n";
+                String vialExpected = "\n" + itemList.get("Green_Vial").getDesc() + "\n";
+
+                String bsResult = GameLogic.playerLook("Bookshelf", state);
+                String bookResult = GameLogic.playerLook("Gold_Book", state);
+                String canvasResult = GameLogic.playerLook("Blank_Canvas", state);
+                String vialResult = GameLogic.playerLook("Green_Vial", state);
+
+                assertTrue(bsResult.equals(bsExpected));
+                assertTrue(bookResult.equals(bookExpected));
+                assertTrue(canvasResult.equals(canvasExpected));
+                assertTrue(vialResult.equals(vialExpected));
+
+            }
+        );
+
+        assertAll("Invalid look commands in Art_Gallery", 
+            () -> {
+
+                String invalidResult = GameLogic.playerLook("Dummy", state);
+
+                assertTrue(invalidResult.equals("\n" + "You can't see anything like this in your surroundings." + "\n"));
+
+            },
+            () -> {
+
+                String invalidResult = GameLogic.playerLook("Octagonal_Key", state);
+
+                assertTrue(invalidResult.equals("\n" + "You can't see anything like this in your surroundings." + "\n"));
+
+            }
         );
 
     }
@@ -714,6 +756,8 @@ public class TestGameLogic {
                                 
                                 assertTrue(sbResult.equals(sbExpected));
 
+                                userInput.close();
+
                             }
                         );
 
@@ -737,6 +781,8 @@ public class TestGameLogic {
                         + " You barely have the chance to process what has happened before it smashes your head with its club!!" + "\n" + "\n" + "You have died!" + "\n";
 
                         assertTrue(daggerResult.equals(expected));
+
+                        userInput.close();
 
                     }
                 );
@@ -785,6 +831,7 @@ public class TestGameLogic {
                 String userParam = "Diary";
                 Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
                 GameLogic.playerUse("Key_1", userInput, state);
+                userInput.close();
 
                 state.moveRoom(gameMap.get("Courtyard"));
 
@@ -837,6 +884,8 @@ public class TestGameLogic {
 
                         assertTrue(shovelResult.equals(expected));
 
+                        userInput.close();
+
                     },
                     () -> {
 
@@ -850,6 +899,8 @@ public class TestGameLogic {
                         + "With the applied force, " + "the chain breaks in two, sliding off the lid." + "\n";
 
                         assertTrue(shovelResult.equals(expected));
+
+                        userInput.close();
 
                     },
                     () -> {
@@ -869,6 +920,8 @@ public class TestGameLogic {
                         "The fish's mouth." + "\n" + "You now have the Key_2!" + "\n";
 
                         assertTrue(tridentResult.equals(expected));
+
+                        userInput.close();
 
                     }
                 );
@@ -898,47 +951,51 @@ public class TestGameLogic {
 
                         assertTrue(shovelResult.equals(expected));
 
+                        userInput.close();
+
                     }
                 );
 
             }
         );
 
-            state.moveRoom(gameMap.get("1st_Floor"));
+        state.moveRoom(gameMap.get("1st_Floor"));
 
-            assertAll("Use commands in 1st_Floor", 
-                () -> {
+        assertAll("Use commands in 1st_Floor", 
+            () -> {
 
-                    assertAll("Valid use commands", 
-                        () -> {
+                assertAll("Valid use commands", 
+                    () -> {
 
-                        }
-                    );
+                    }
+                );
 
-                    assertAll("Invalid use commands", 
-                        () -> {
+                assertAll("Invalid use commands", 
+                    () -> {
 
-                            String invalidResult = GameLogic.playerUse("Dummy", state);
-                            String expected = "\n" + "You do not have this item!" + "\n";
+                        String invalidResult = GameLogic.playerUse("Dummy", state);
+                        String expected = "\n" + "You do not have this item!" + "\n";
 
-                            assertTrue(invalidResult.equals(expected));
+                        assertTrue(invalidResult.equals(expected));
 
-                        },
-                        () -> {
+                    },
+                    () -> {
 
-                            // Reset state so player has no items
-                            initialize();
-                            state.moveRoom(gameMap.get("1st_Floor"));
+                        // Reset state so player has no items
+                        initialize();
+                        state.moveRoom(gameMap.get("1st_Floor"));
 
-                            // Create Scanner with simulated input
-                            String userParam = "";
-                            Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
+                        // Create Scanner with simulated input
+                        String userParam = "";
+                        Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
 
-                        }
-                    );
+                        userInput.close();
 
-                }
-            );
+                    }
+                );
+
+            }
+        );
         
     }
 

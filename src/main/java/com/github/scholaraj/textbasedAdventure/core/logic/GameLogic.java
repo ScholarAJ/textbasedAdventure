@@ -23,8 +23,13 @@ public class GameLogic {
         // Default message if no entity or item is found
         String result = "\n" + "You can't see anything like this in your surroundings." + "\n";
 
-        // If player looks at key 2 independently, reject action
-        if (param.equals("Key_2") && itemList.containsKey("Key_2")) {
+        // If player looks at octagonal key before it is revealed, reject action
+        if (param.equals("Octagonal_Key") && itemList.containsKey("Octagonal_Key")) {
+            result = "\n" + "You can't see anything like this in your surroundings." + "\n";
+        }
+
+        // else if player looks at key 2 before it is revealed, reject action
+        else if (param.equals("Key_2") && itemList.containsKey("Key_2")) {
             result = "\n" + "You can't see anything like this in your surroundings." + "\n";
         }
 
@@ -54,7 +59,7 @@ public class GameLogic {
 
         }
 
-        // Else if player looks at unlocked chest, print chest's description and give player diamond tear and trident
+        // Else if player looks at chest, continue
         else if (param.equals("Chest") && objList.containsKey(param)) {
 
             // If chest has been unlocked, notify player of new items
@@ -78,7 +83,7 @@ public class GameLogic {
 
         }
 
-        // Else if player looks at key 1 independently, reject action
+        // Else if player looks at key 1 before it is revealed, reject action
         else if (param.equals("Key_1") && itemList.containsKey("Key_1")) {
             result = "\n" + "You can't see anything like this in your surroundings." + "\n";
         }
