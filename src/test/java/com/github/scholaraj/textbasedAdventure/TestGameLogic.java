@@ -204,11 +204,30 @@ public class TestGameLogic {
         assertAll("Valid look commands in 1st_Floor", 
             () -> {
 
+                String sdResult = GameLogic.playerLook("Star_Doors", state);
+                String staircaseResult = GameLogic.playerLook("Staircase", state);
+                String ssResult = GameLogic.playerLook("Spiral_Staircase", state);
+                String doorResult = GameLogic.playerLook("Spruce_Door", state);
+
+                String sdExpected = "\n" + objList.get("Star_Doors").getDesc() + "\n";
+                String staircaseExpected = "\n" + objList.get("Staircase").getDesc() + "\n";
+                String ssExpected = "\n" + objList.get("Spiral_Staircase").getDesc() + "\n";
+                String doorExpected = "\n" + objList.get("Spruce_Door").getDesc() + "\n";
+
+                assertTrue(sdResult.equals(sdExpected));
+                assertTrue(staircaseResult.equals(staircaseExpected));
+                assertTrue(ssResult.equals(ssExpected));
+                assertTrue(doorResult.equals(doorExpected));
+
             }
         );
 
         assertAll("Invalid look commands in 1st_Floor", 
             () -> {
+
+                String invalidResult = GameLogic.playerLook("Dummy", state);
+
+                assertTrue(invalidResult.equals("\n" + "You can't see anything like this in your surroundings." + "\n"));
 
             } 
         );
