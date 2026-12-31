@@ -511,10 +511,10 @@ public class TestGameLogic {
         assertAll("Valid move commands in Lake", 
             () -> {
 
-                String northResult = GameLogic.playerMove("south", state);
+                String southResult = GameLogic.playerMove("south", state);
                 String expected = "\n" + gameMap.get("Courtyard").getRoomDesc() + "\n";
 
-                assertTrue(northResult.equals(expected));
+                assertTrue(southResult.equals(expected));
 
             }, 
             () -> {
@@ -522,10 +522,10 @@ public class TestGameLogic {
                 // Call moveRoom to reset state
                 state.moveRoom(gameMap.get("Lake"));
 
-                String nResult = GameLogic.playerMove("S", state);
+                String sResult = GameLogic.playerMove("S", state);
                 String expected = "\n" + gameMap.get("Courtyard").getRoomDesc() + "\n";
 
-                assertTrue(nResult.equals(expected));
+                assertTrue(sResult.equals(expected));
 
             }
         );
@@ -580,6 +580,19 @@ public class TestGameLogic {
                 String expected = "\n" + "You can't move in this direction." + "\n";
 
                 assertTrue(eResult.equals(expected));
+
+            }
+        );
+
+        state.moveRoom(gameMap.get("1st_Floor"));
+
+        assertAll("Valid move commands in 1st_Floor", 
+            () -> {
+
+                String northResult = GameLogic.playerMove("north", state);
+                String expected = "\n" + gameMap.get("Courtyard").getRoomDesc() + "\n";
+
+                assertTrue(northResult.equals(expected));
 
             }
         );

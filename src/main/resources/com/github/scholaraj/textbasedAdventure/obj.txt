@@ -62,7 +62,8 @@ End
 
 Star_Doors
 A large, double doorway emblazoned with a golden star in the center.
-You can make out an octagonal keyhole on each door.
+You can make out an octagonal keyhole on each door. You try to jiggle
+the handle, but it appears to be locked.
 Type: BG_Entity
 End
 
