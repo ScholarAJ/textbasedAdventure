@@ -63,8 +63,11 @@ public class GameLogic {
 
                 result = "\n" + objList.get(param).getDesc() + "\n" + "You now have the Trident" + "!" + "\n"
                 + "You now have the Diamond_Tear" + "!" + "\n";
+
                 state.obtainItem("Trident");
                 state.obtainItem("Diamond_Tear");
+
+                state.updateObj(param, "The chest is now empty.");
 
             }
 
@@ -81,9 +84,10 @@ public class GameLogic {
         }
 
         // Else if player looks at stone, print stone's description and give player key 1
-        else if (param.equals("Stone") && (objList.containsKey(param))) {
+        else if (param.equals("Stone") && (objList.containsKey(param)) && !(objList.get("Stone").getDesc().equals("You have removed the key from beneath the stone."))) {
             result = "\n" + objList.get(param).getDesc() + "\n" + "You now have the Key_1" + "!" + "\n";
             state.obtainItem("Key_1");
+            state.updateObj(param, "You have removed the key from beneath the stone.");
         }
 
         // Else if player looks at existing entity, print entity's description
@@ -288,6 +292,7 @@ public class GameLogic {
                 "You catch a glimpse of a golden key in the fish's mouth. Scooping it up, you pluck the key from " + 
                 "The fish's mouth." + "\n" + "You now have the Key_2!" + "\n";
                 state.obtainItem("Key_2");
+                state.updateObj(param, "The fish floats dead in the water, no longer carrying a key in its mouth.");
             }
 
             // Else if player uses trident on troll, print death message
