@@ -292,7 +292,7 @@ public class GameLogic {
                 "You catch a glimpse of a golden key in the fish's mouth. Scooping it up, you pluck the key from " + 
                 "The fish's mouth." + "\n" + "You now have the Key_2!" + "\n";
                 state.obtainItem("Key_2");
-                state.updateObj(param, "The fish floats dead in the water, no longer carrying a key in its mouth.");
+                state.updateObj(userInput, "The fish floats dead in the water, no longer carrying a key in its mouth.");
             }
 
             // Else if player uses trident on troll, print death message

@@ -36,13 +36,13 @@ public class TestGameLogic {
         assertAll("Valid look commands in Forest", 
             () -> {
 
-                String trollResult = GameLogic.playerLook("Troll", state);
-                String stoneResult = GameLogic.playerLook("Stone", state);
-                String treeResult = GameLogic.playerLook("Tree", state);
-
                 String trollExpected = "\n" + objList.get("Troll").getDesc() + "\n"; 
                 String stoneExpected = "\n" + objList.get("Stone").getDesc() + "\n" + "You now have the Key_1" + "!" + "\n";
                 String treeExpected = "\n" + objList.get("Tree").getDesc() + "\n";
+
+                String trollResult = GameLogic.playerLook("Troll", state);
+                String stoneResult = GameLogic.playerLook("Stone", state);
+                String treeResult = GameLogic.playerLook("Tree", state);
 
                 assertTrue(trollResult.equals(trollExpected));
                 assertTrue(stoneResult.equals(stoneExpected));
@@ -77,15 +77,15 @@ public class TestGameLogic {
         assertAll("Valid look commands in Courtyard", 
             () -> {
 
-                String moatResult = GameLogic.playerLook("Moat", state);
-                String bridgeResult = GameLogic.playerLook("Bridge", state);
-                String castleResult = GameLogic.playerLook("Castle", state);;
-                String lakeResult = GameLogic.playerLook("Lake", state);
-
                 String moatExpected = "\n" + objList.get("Moat").getDesc() + "\n";
                 String bridgeExpected = "\n" + objList.get("Bridge").getDesc() + "\n";
                 String castleExpected = "\n" + objList.get("Castle").getDesc() + "\n";
                 String lakeExpected = "\n" + objList.get("Lake").getDesc() + "\n";
+
+                String moatResult = GameLogic.playerLook("Moat", state);
+                String bridgeResult = GameLogic.playerLook("Bridge", state);
+                String castleResult = GameLogic.playerLook("Castle", state);;
+                String lakeResult = GameLogic.playerLook("Lake", state);
 
                 assertTrue(moatResult.equals(moatExpected));
                 assertTrue(bridgeResult.equals(bridgeExpected));
@@ -110,15 +110,15 @@ public class TestGameLogic {
         assertAll("Valid look commands in Lake", 
             () -> {
 
-                String shovelResult = GameLogic.playerLook("Shovel", state);
-                String bcResult = GameLogic.playerLook("Chest", state);
-                String fishResult = GameLogic.playerLook("Fish", state);
-                String spResult = GameLogic.playerLook("Shoeprints", state);
-
                 String shovelExpected = "\n" + itemList.get("Shovel").getDesc() + "\n";
                 String bcExpected = "\n" + objList.get("Chest").getDesc() + "\n";
                 String fishExpected = "\n" + objList.get("Fish").getDesc() + "\n";
                 String spExpected = "\n" + objList.get("Shoeprints").getDesc() + "\n";
+
+                String shovelResult = GameLogic.playerLook("Shovel", state);
+                String bcResult = GameLogic.playerLook("Chest", state);
+                String fishResult = GameLogic.playerLook("Fish", state);
+                String spResult = GameLogic.playerLook("Shoeprints", state);
 
                 assertTrue(shovelResult.equals(shovelExpected));
                 assertTrue(bcResult.equals(bcExpected));
@@ -204,15 +204,15 @@ public class TestGameLogic {
         assertAll("Valid look commands in 1st_Floor", 
             () -> {
 
-                String sdResult = GameLogic.playerLook("Star_Doors", state);
-                String staircaseResult = GameLogic.playerLook("Staircase", state);
-                String ssResult = GameLogic.playerLook("Spiral_Staircase", state);
-                String doorResult = GameLogic.playerLook("Spruce_Door", state);
-
                 String sdExpected = "\n" + objList.get("Star_Doors").getDesc() + "\n";
                 String staircaseExpected = "\n" + objList.get("Staircase").getDesc() + "\n";
                 String ssExpected = "\n" + objList.get("Spiral_Staircase").getDesc() + "\n";
                 String doorExpected = "\n" + objList.get("Spruce_Door").getDesc() + "\n";
+
+                String sdResult = GameLogic.playerLook("Star_Doors", state);
+                String staircaseResult = GameLogic.playerLook("Staircase", state);
+                String ssResult = GameLogic.playerLook("Spiral_Staircase", state);
+                String doorResult = GameLogic.playerLook("Spruce_Door", state);
 
                 assertTrue(sdResult.equals(sdExpected));
                 assertTrue(staircaseResult.equals(staircaseExpected));
@@ -791,7 +791,7 @@ public class TestGameLogic {
                         state.moveRoom(gameMap.get("Lake"));
 
                         // Create Scanner with simulated input
-                        String userParam = "Buried_Chest";
+                        String userParam = "Chest";
                         Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
 
                         // Test for using shovel without item
