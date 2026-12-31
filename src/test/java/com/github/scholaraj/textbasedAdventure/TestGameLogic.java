@@ -597,6 +597,9 @@ public class TestGameLogic {
             },
             () -> {
 
+                // Call moveRoom to reset state
+                state.moveRoom(gameMap.get("1st_Floor"));
+
                 String sResult = GameLogic.playerMove("S", state);
                 String expected = "\n" + gameMap.get("Cellar").getRoomDesc() + "\n";
 
@@ -605,6 +608,9 @@ public class TestGameLogic {
             },
             () -> {
 
+                // Call moveRoom to reset state
+                state.moveRoom(gameMap.get("1st_Floor"));
+
                 String eastResult = GameLogic.playerMove("east", state);
                 String expected = "\n" + gameMap.get("Courtyard").getRoomDesc() + "\n";
 
@@ -612,6 +618,9 @@ public class TestGameLogic {
 
             },
             () -> {
+
+                // Call moveRoom to reset state
+                state.moveRoom(gameMap.get("1st_Floor"));
 
                 String eResult = GameLogic.playerMove("E", state);
                 String expected = "\n" + gameMap.get("Courtyard").getRoomDesc() + "\n";
@@ -623,6 +632,9 @@ public class TestGameLogic {
 
         assertAll("Invalid move commands in 1st_Floor", 
             () -> {
+
+                // Call moveRoom to reset state
+                state.moveRoom(gameMap.get("1st_Floor"));
 
                 String northResult = GameLogic.playerMove("north", state);
                 String expected = "\n" + "The spruce door is locked." + "\n";
