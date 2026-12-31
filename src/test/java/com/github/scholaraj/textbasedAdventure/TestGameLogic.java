@@ -589,10 +589,71 @@ public class TestGameLogic {
         assertAll("Valid move commands in 1st_Floor", 
             () -> {
 
-                String northResult = GameLogic.playerMove("north", state);
+                String southResult = GameLogic.playerMove("south", state);
+                String expected = "\n" + gameMap.get("Cellar").getRoomDesc() + "\n";
+
+                assertTrue(southResult.equals(expected));
+
+            },
+            () -> {
+
+                String sResult = GameLogic.playerMove("S", state);
+                String expected = "\n" + gameMap.get("Cellar").getRoomDesc() + "\n";
+
+                assertTrue(sResult.equals(expected));
+
+            },
+            () -> {
+
+                String eastResult = GameLogic.playerMove("east", state);
                 String expected = "\n" + gameMap.get("Courtyard").getRoomDesc() + "\n";
 
+                assertTrue(eastResult.equals(expected));
+
+            },
+            () -> {
+
+                String eResult = GameLogic.playerMove("E", state);
+                String expected = "\n" + gameMap.get("Courtyard").getRoomDesc() + "\n";
+
+                assertTrue(eResult.equals(expected));
+
+            }
+        );
+
+        assertAll("Invalid move commands in 1st_Floor", 
+            () -> {
+
+                String northResult = GameLogic.playerMove("north", state);
+                String expected = "\n" + "The spruce door is locked." + "\n";
+
                 assertTrue(northResult.equals(expected));
+
+            },
+            () -> {
+
+                String nResult = GameLogic.playerMove("N", state);
+                String expected = "\n" + "The spruce door is locked." + "\n";
+
+                assertTrue(nResult.equals(expected));
+
+            },
+            () -> {
+
+                String westResult = GameLogic.playerMove("west", state);
+                String expected = "\n" + "The star doors are tightly shut. You attempt to pry them open, "
+                + "but it looks like you need a key." + "\n";
+
+                assertTrue(westResult.equals(expected));
+
+            },
+            () -> {
+
+                String wResult = GameLogic.playerMove("W", state);
+                String expected = "\n" + "The star doors are tightly shut. You attempt to pry them open, "
+                + "but it looks like you need a key." + "\n";
+
+                assertTrue(wResult.equals(expected));
 
             }
         );

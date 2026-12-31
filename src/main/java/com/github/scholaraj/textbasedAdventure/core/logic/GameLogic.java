@@ -161,6 +161,14 @@ public class GameLogic {
             "\n" + "\n" + "You have died!" + "\n";
         }
 
+        else if ((param.equals("N") || param.equals("north")) && currRoom.getRoomName().equals("1st_Floor")) {
+            result = "\n" + "The spruce door is locked." + "\n";
+        }
+
+        else if ((param.equals("W") || param.equals("west")) && currRoom.getRoomName().equals("1st_Floor")) {
+            result = "\n" + "The star doors are tightly shut. You attempt to pry them open, but it looks like you need a key." + "\n";
+        }
+
         // Else if player moves north and next room exists, change room
         else if ((param.equals("N") || param.equals("north")) && currRoom.getNorth() != null) {
             
