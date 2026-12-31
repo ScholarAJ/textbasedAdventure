@@ -903,6 +903,42 @@ public class TestGameLogic {
 
             }
         );
+
+            state.moveRoom(gameMap.get("1st_Floor"));
+
+            assertAll("Use commands in 1st_Floor", 
+                () -> {
+
+                    assertAll("Valid use commands", 
+                        () -> {
+
+                        }
+                    );
+
+                    assertAll("Invalid use commands", 
+                        () -> {
+
+                            String invalidResult = GameLogic.playerUse("Dummy", state);
+                            String expected = "\n" + "You do not have this item!" + "\n";
+
+                            assertTrue(invalidResult.equals(expected));
+
+                        },
+                        () -> {
+
+                            // Reset state so player has no items
+                            initialize();
+                            state.moveRoom(gameMap.get("1st_Floor"));
+
+                            // Create Scanner with simulated input
+                            String userParam = "";
+                            Scanner userInput = new Scanner(new ByteArrayInputStream(userParam.getBytes()));
+
+                        }
+                    );
+
+                }
+            );
         
     }
 
