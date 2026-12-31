@@ -315,6 +315,18 @@ public class TestGameLogic {
             }
         );
 
+        state.moveRoom(gameMap.get("1st_Floor"));
+
+        assertAll("Invalid take commands in 1st_Floor", 
+            () -> {
+                
+                String invalidResult = GameLogic.playerTake("Dummy", state);
+
+                assertTrue(invalidResult.equals("\n" + "You can't take this." + "\n"));
+
+            }
+        );
+
     }
 
     @Test
